@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6f4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>আমাৰ বংশ তালিকা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'Noto Sans Bengali','Noto Sans','Hind Siliguri','Mukti','Kalpurush','Vrinda','Shonar Bangla','Siyam Rupali','Bangla Sangam MN','Kohinoor Bangla','Nirmala UI','Lohit Bengali','Noto Serif Bengali',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--bg:#f3f1ea;--card:#fff;--ink:#26251f;--muted:#77736a;--line:#8a8470;--accent:#2f6f4f;--accent2:#c0612b;--blue:#3566a8;--danger:#b3372f;--sel:#e8a317;--soft:#f4f1e6;--input:#fffdf8;--bd:#d6d0c0;--shadow:0 1px 4px rgba(0,0,0,.08)}
+:root[data-theme=dark]{--bg:#12171a;--card:#1d2427;--ink:#e8e6df;--muted:#9aa39e;--line:#6b7a74;--accent:#4fb383;--accent2:#e08a5a;--blue:#6a9be0;--danger:#e0675f;--soft:#283135;--input:#242c2f;--bd:#3a464b;--shadow:0 1px 4px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);-webkit-text-size-adjust:100%;text-size-adjust:100%;text-rendering:optimizeLegibility;background:var(--bg);color:var(--ink);transition:background .2s}
+header{background:linear-gradient(135deg,#2f6f4f,#1f5f6f);color:#fff;padding:8px 14px 0;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.htop{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;font-size:12px}
+.helpline{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;padding:4px 10px;border-radius:20px;font-weight:600;transition:background .2s}
+.helpline:hover{background:rgba(255,255,255,.28)}
+.hrow{display:flex;align-items:center;gap:8px}
+.hbrand{flex:1;min-width:0}
+header h1{margin:0;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.hsub{font-size:11.5px;color:rgba(255,255,255,.88);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adminbtn,.icon{background:rgba(255,255,255,.18);color:#fff;border:0;padding:7px 11px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer;flex:none}
+.adminbtn.on{background:var(--sel);color:#26251f;font-weight:700}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;min-width:max-content;background:transparent;color:rgba(255,255,255,.85);border:0;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;font-weight:700;border-bottom-color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.panel{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.panel h2{margin:0 0 10px;font-size:16px}
+.panel.pend{border:2px solid #f0c24b;background:color-mix(in srgb,#f0c24b 12%,var(--card))}
+.banner{background:#fff3cd;border:1px solid #f0d98a;color:#6b5400;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+input,select{width:100%;padding:10px 12px;border:1.5px solid rgba(47,111,79,.32);border-radius:12px;font:inherit;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(240,247,244,.88));color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(31,95,111,.08);backdrop-filter:blur(6px);transition:border-color .18s,box-shadow .18s,transform .12s}
+input:focus,select:focus{outline:none;border-color:#2f6f4f;box-shadow:0 0 0 3px rgba(47,111,79,.18),0 4px 12px rgba(31,95,111,.14);transform:translateY(-1px)}
+:root[data-theme=dark] input,:root[data-theme=dark] select{background:linear-gradient(145deg,rgba(36,44,47,.95),rgba(28,36,39,.9));border-color:rgba(79,179,131,.38);color:var(--ink)}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(248,246,240,.92));border:1px solid rgba(47,111,79,.12);border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.8);margin-bottom:12px}
+:root[data-theme=dark] .panel{background:linear-gradient(160deg,rgba(29,36,39,.96),rgba(23,29,32,.92));border-color:rgba(255,255,255,.07)}
+.node{background:linear-gradient(165deg,rgba(255,255,255,.98),rgba(246,243,234,.94));box-shadow:0 4px 12px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9)}
+:root[data-theme=dark] .node{background:linear-gradient(165deg,rgba(32,40,44,.98),rgba(24,30,33,.94))}
+.phpair{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:2px auto 5px;padding:4px;border:1.5px solid rgba(47,111,79,.28);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(235,244,240,.9));box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.phbox{width:42px;height:42px;border-radius:8px;overflow:hidden;border:2px solid var(--c,#2f6f4f);background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.phbox img{width:100%;height:100%;object-fit:cover;display:block}
+.dtbadge{display:inline-block;margin-top:2px;font-size:11px;font-weight:600;color:#1f5f6f;background:rgba(31,95,111,.08);padding:1px 7px;border-radius:8px}
+:root[data-theme=dark] .dtbadge{color:#7fd4c0;background:rgba(79,179,131,.15)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.b{border:0;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer;color:#fff;background:var(--accent)}
+button.b.alt{background:var(--accent2)}button.b.gray{background:#8a8575}button.b.blue{background:var(--blue)}button.b.red{background:var(--danger)}
+button.b:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat .ic{font-size:22px}.stat .nu{font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}.stat .lb{font-size:12px;color:var(--muted)}
+.bars .br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.bars .br span.l{width:88px;color:var(--muted)}
+.bars .br div.f{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--accent2));min-width:4px}
+.recent .ri{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--soft);cursor:pointer}
+.recent .ri:last-child{border:0}.recent small{color:var(--muted);margin-left:auto;font-size:12px}
+
+/* search */
+.searchbox input{font-size:16px;padding:12px 14px;border:2px solid var(--accent)}
+.qres{margin-top:6px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
+.qres div{padding:9px 12px;border-bottom:1px solid var(--soft);cursor:pointer;font-size:14px}
+.qres div:last-child{border:0}.qres div:hover{background:var(--soft)}
+.qres small{color:var(--muted);display:block}
+.chain{line-height:2.1;font-size:14px}
+.chip{display:inline-block;background:var(--soft);border:1px solid var(--bd);border-radius:14px;padding:1px 10px;cursor:pointer}
+.chip.me{background:var(--sel);border-color:var(--sel);color:#26251f;font-weight:700;cursor:default}
+.chain b{color:var(--accent2);margin:0 3px}
+.scroll{overflow:auto;padding:16px 6px;background:var(--soft);border-radius:10px;margin-top:10px}
+.relout{margin-top:10px;padding:12px;border-radius:10px;background:var(--soft);line-height:1.8}
+.relout .big{font-size:17px;font-weight:700;color:var(--accent)}
+
+/* pending */
+.pitem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 6px;border-bottom:1px solid var(--bd)}
+.pitem:last-child{border:0}.pitem .who{flex:1;min-width:160px}.pitem small{display:block;color:var(--muted)}
+.pitem button{border:0;border-radius:8px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer;color:#fff}
+.pitem .ok{background:var(--accent)}.pitem .no{background:var(--danger)}
+
+/* list */
+.list ul{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--bd)}
+.list>ul{padding-left:0;border:0}
+.list li{margin:3px 0}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px;border-radius:8px}
+.row:hover{background:var(--soft)}.row.sel{background:color-mix(in srgb,var(--sel) 30%,var(--card))}
+.tg{width:18px;text-align:center;color:var(--muted);cursor:pointer;font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--accent)}
+.th{width:26px;height:26px;border-radius:6px;object-fit:cover;flex:none;border:1.5px solid var(--accent)}
+.nm{font-weight:600;cursor:pointer}
+.sp{font-size:12px;color:var(--accent2)}.nt,.yr,.mob{font-size:12px;color:var(--muted);background:var(--soft);border-radius:10px;padding:0 8px}
+.mob a{color:var(--blue);text-decoration:none;font-weight:600}
+.ptag{font-size:11px;background:#ffe9a8;color:#7a5b00;border-radius:10px;padding:0 8px}
+.acts{margin-left:auto;display:flex;gap:4px}
+.acts button{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:6px;padding:2px 7px;cursor:pointer;font-size:13px}
+.row,.node{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* tree */
+.tree,.tree ul{margin:0;padding:0;list-style:none;display:flex;justify-content:center}
+.tree ul{padding-top:22px;position:relative}
+.tree li{position:relative;padding:22px 7px 0;display:flex;flex-direction:column;align-items:center}
+.tree>li{padding-top:0}
+.tree ul li::before,.tree ul li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--line)}
+.tree ul li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.tree ul li:only-child::before,.tree ul li:only-child::after{display:none}
+.tree ul li:only-child{padding-top:0}
+.tree ul li:first-child::before,.tree ul li:last-child::after{border:0 none}
+.tree ul li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree ul li:first-child::after{border-radius:8px 0 0 0}
+.tree ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:22px}
+.node{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--c,#2f6f4f);border-top-width:5px;border-radius:12px;padding:6px 10px 7px;min-width:108px;max-width:190px;text-align:center;line-height:1.35;cursor:pointer}
+.node .gn{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--c);border-radius:9px;padding:0 9px;margin-bottom:4px;line-height:1.7}
+
+/* dual photo frame */
+.phpair{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:2px auto 4px;padding:3px;border:1.5px solid var(--bd);border-radius:10px;background:var(--soft)}
+.phbox{width:40px;height:40px;border-radius:7px;overflow:hidden;border:1.5px solid var(--c,#2f6f4f);background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.phbox img{width:100%;height:100%;object-fit:cover;display:block}
+.phheart{font-size:13px;line-height:1;flex:none}
+
+.tree ul .node::after{content:none}
+.node .n{font-weight:700;font-size:14px}.node .s{font-size:12px;color:var(--c)}.node .t{font-size:10.5px;color:var(--muted)}
+.node.focus{background:color-mix(in srgb,var(--sel) 25%,var(--card));box-shadow:0 0 0 3px var(--sel)}
+.node.pend{border-style:dashed;opacity:.75}.node .pt{font-size:10px;color:#a37b00}
+
+/* interactive tree */
+.tvbox{position:relative;height:68vh;min-height:320px;overflow:hidden;border-radius:14px;background:var(--soft);touch-action:none;cursor:grab;background-image:radial-gradient(var(--bd) 1px,transparent 1px);background-size:22px 22px}
+.tvbox:active{cursor:grabbing}
+.tvinner{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0}
+.tvctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.tvctl button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:18px;cursor:pointer}
+
+/* person sheet */
+.ctxov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:97;display:flex;align-items:flex-end;justify-content:center}
+.ctx{background:var(--card);color:var(--ink);width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px;display:flex;flex-direction:column;gap:8px}
+@media(min-width:600px){.ctxov{align-items:center}.ctx{border-radius:18px}}
+.ctx .ctxt{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.ctx .ctxt b{font-size:17px;display:block}.ctx .ctxt small{color:var(--muted)}
+.pinfo{font-size:14px;line-height:1.9;background:var(--soft);border-radius:10px;padding:8px 12px}
+.pinfo a{color:var(--blue);text-decoration:none;font-weight:700}
+.ctx button{border:0;border-radius:10px;padding:12px;font:inherit;font-size:15px;text-align:left;background:var(--soft);color:var(--ink);cursor:pointer}
+.ctx button.lock{color:var(--muted)}.ctx button.dng{color:var(--danger)}
+.ctx button.okb{background:color-mix(in srgb,var(--accent) 20%,var(--card));color:var(--accent)}
+.ctx button.cancel{text-align:center;background:#8a8575;color:#fff}
+
+/* photo + settings */
+.phrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.phprev{width:60px;height:60px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;border:2px solid var(--bd);flex:none}
+.phprev img{width:100%;height:100%;object-fit:cover}
+.fbtn{display:inline-block;font-size:14px;margin:0;color:#fff;background:var(--accent2);border-radius:9px;padding:10px 14px;cursor:pointer}
+.setrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.setrow .tx{flex:1;min-width:200px;line-height:1.7}
+.sw{width:56px;height:30px;border-radius:15px;border:0;background:#9a9585;position:relative;cursor:pointer;flex:none;transition:.2s;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--accent)}.sw.on i{left:29px}
+/* tools */
+.qrbox{display:flex;justify-content:center;padding:12px;background:#fff;border-radius:12px;width:max-content;margin:10px auto 0}
+.urlbox{display:flex;gap:6px}.urlbox input{flex:1}
+.tip{font-size:13.5px;line-height:1.9}.tip li{margin-bottom:4px}
+
+/* A4 */
+.stage-wrap{overflow:hidden}
+.stage{position:relative;margin:0 auto}
+.page{--card:#fff;--ink:#26251f;--muted:#77736a;--line:#8a8470;--accent:#2f6f4f;--soft:#f4f1e6;color:var(--ink);background:#fff;position:absolute;top:0;left:0;transform-origin:top left;box-shadow:0 2px 14px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;padding:40px 34px 22px;border:1px solid #eee}
+.page.p{width:794px;height:1123px}.page.l{width:1123px;height:794px}
+.ptitle{text-align:center;font-size:28px;font-weight:700;color:var(--accent)}
+.psub{text-align:center;font-size:13px;color:var(--muted);margin:4px 0 0;min-height:18px}
+.prule{border-bottom:3px double #b9b2a0;margin:10px 0 14px}
+.pbody{flex:1;position:relative;overflow:hidden}
+.treewrap{position:absolute;left:50%;top:0;width:max-content;transform-origin:top center}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid #e5e0d2;min-height:52px}
+.pfoot .ft{flex:1;line-height:1.6;word-break:break-all}
+.pqr{width:64px;height:64px;flex:none}.pqr img,.pqr canvas{width:64px!important;height:64px!important}.pqr canvas{display:none}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#26251f;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.55);display:none;align-items:center;justify-content:center;z-index:98;font-weight:700;color:var(--accent)}
+.busy.on{display:flex}
+
+@media print{
+  @page{margin:0}
+  body{background:#fff}
+  header,.noprint,.panel,.banner,.ctxov,.stats{display:none!important}
+  main{padding:0;max-width:none}
+  .stage-wrap{overflow:visible}
+  .stage{height:auto!important;width:auto!important}
+  .page{position:static;transform:none!important;box-shadow:none;border:0}
+  .page.p{width:210mm;height:297mm}.page.l{width:297mm;height:210mm}
+}
+
+.node .n,.node .s,.node .t,.node .dt{font-weight:700}
+.node .sp-dt{font-weight:700;text-decoration:none}
+.node .node-div{border:0;border-top:1.5px solid var(--c, #2f6f4f);opacity:.45;margin:5px auto;width:85%}
+.row .nm,.row .sp,.row .yr,.row .nt{font-weight:700}
+.pinfo b,.pinfo .sp-dt{text-decoration:none}
+
+</style>
+</head>
+<body>
+<header class="noprint">
+  <div class="htop">
+    <a class="helpline" href="tel:+919707521351">📞 হেল্পলাইন: 9707521351</a>
+  </div>
+  <div class="hrow">
+    <div class="hbrand">
+      <h1>🌳 <span id="siteTitle"></span></h1>
+      <div class="hsub">মোখলেছুৰ ৰহমান (বাবু) ৰ দ্বাৰা নিৰ্মিত</div>
+    </div>
+    <button class="icon" id="themeBtn" title="ডাৰ্ক / লাইট">🌙</button>
+    <button class="adminbtn" id="adminBtn">🔐 এডমিন</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-v="home" class="on">🏠 হোম</button>
+    <button data-v="members">👥 সদস্য</button>
+    <button data-v="tree">🌳 ট্ৰি</button>
+    <button data-v="view">📄 A4</button>
+    <button data-v="tools">🧰 টুলছ</button>
+  </nav>
+</header>
+
+<main>
+  <div class="banner noprint hidden" id="demoBanner">⚠️ ডেমো মোড: তথ্য কেৱল এই ব্ৰাউজাৰত ছেভ হৈ আছে। Google Sheet-ত ছেভ কৰিবলৈ ফাইলৰ <b>API_URL</b>-ত Apps Script URL বহাওক। (ডেমো এডমিন পাছৱৰ্ড: 9707)</div>
+  <div class="banner noprint hidden" id="offBanner"></div>
+
+  <!-- ===== হোম ===== -->
+  <section id="homeView">
+    <div class="stats" id="stats"></div>
+
+    <div class="panel">
+      <h2>🔍 সদস্য বিচাৰক</h2>
+      <div class="searchbox">
+        <input id="q" placeholder="নাম / স্বামী-স্ত্ৰী / ঠিকনা / মোবাইল লিখক — পূৰ্বপুৰুষ আৰু বংশধৰ চাওক" autocomplete="off">
+        <div class="qres hidden" id="qres"></div>
+      </div>
+      <div id="lineageBox" class="hidden">
+        <h2 style="margin-top:16px">বংশধাৰা</h2>
+        <div class="chain" id="chain"></div>
+        <div class="scroll"><div style="width:max-content;margin:0 auto" id="lineTree"></div></div>
+        <p class="hint">💡 নামত টেপ কৰিলে বিৱৰণ, লং প্ৰেছ কৰিলে যোগ / এডিট / ডিলিট মেনু আহিব।</p>
+        <div class="btns">
+          <button class="b alt" id="btnToA4">📄 A4 পৃষ্ঠাত</button>
+          <button class="b blue" id="btnLinkSel">🔗 লিংক কপি</button>
+          <button class="b gray" id="btnClearSel">✖ বন্ধ কৰক</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🧬 সম্পৰ্ক নিৰ্ণয়</h2>
+      <div class="grid">
+        <div><label>প্ৰথম ব্যক্তি (A)</label><input id="relA" list="dl" placeholder="নাম লিখক বা বাছক"></div>
+        <div><label>দ্বিতীয় ব্যক্তি (B)</label><input id="relB" list="dl" placeholder="নাম লিখক বা বাছক"></div>
+      </div>
+      <datalist id="dl"></datalist>
+      <div class="btns"><button class="b" id="btnRel">সম্পৰ্ক চাওক</button></div>
+      <div class="relout hidden" id="relOut"></div>
+    </div>
+
+    <div class="panel"><h2>📊 প্ৰজন্ম অনুসৰি সদস্য</h2><div class="bars" id="genBars"></div></div>
+    <div class="panel"><h2>🆕 শেহতীয়াকৈ যোগ হোৱা</h2><div class="recent" id="recent"></div></div>
+  </section>
+
+  <!-- ===== সদস্য ===== -->
+  <section id="membersView" class="hidden">
+    <div class="panel hidden" id="setPanel">
+      <h2>⚙️ এডমিন ছেটিংছ</h2>
+      <div class="setrow">
+        <div class="tx"><b>নতুন সদস্যৰ অনুমোদন ব্যৱস্থা: <span id="apState"></span></b><br><span class="hint" id="apDesc" style="margin:0"></span></div>
+        <button class="sw" id="apSw" role="switch" aria-checked="true" aria-label="অনুমোদন চালু/বন্ধ"><i></i></button>
+      </div>
+    </div>
+
+    <div class="panel pend hidden" id="pendPanel">
+      <h2>⏳ অনুমোদনৰ অপেক্ষাত <small id="pendCount" style="color:var(--muted);font-weight:400"></small></h2>
+      <div id="pendList"></div>
+      <div class="btns"><button class="b" id="btnApproveAll">✅ সকলো অনুমোদন কৰক</button></div>
+    </div>
+
+    <div class="panel" id="formPanel">
+      <h2 id="formTitle">➕ নতুন সদস্য যোগ কৰক</h2>
+      <form id="form" autocomplete="off">
+        <div class="grid">
+          <div><label>কাৰ সন্তান / কোন শাখাত *</label><select id="fParent"></select></div>
+          <div><label>নাম *</label><input id="fName" maxlength="120" placeholder="সদস্যৰ নাম" required></div>
+          <div><label>স্বামী / সহধৰ্মিণী (ঐচ্ছিক)</label><input id="fSpouse" maxlength="120"></div>
+          <div><label>জন্ম তাৰিখ (কেলেণ্ডাৰ)</label><input id="fBorn" type="date"><div class="dtbadge" id="fBornPrev"></div></div>
+          <div><label>মৃত্যু তাৰিখ (কেলেণ্ডাৰ, প্ৰয়াত হ'লে)</label><input id="fDied" type="date"><div class="dtbadge" id="fDiedPrev"></div></div>
+          <div><label>সহধৰ্মিণীৰ জন্ম তাৰিখ (কেলেণ্ডাৰ)</label><input id="fSpouseBorn" type="date"><div class="dtbadge" id="fSpouseBornPrev"></div></div>
+          <div><label>সহধৰ্মিণীৰ মৃত্যু তাৰিখ (কেলেণ্ডাৰ, প্ৰয়াত হ'লে)</label><input id="fSpouseDied" type="date"><div class="dtbadge" id="fSpouseDiedPrev"></div></div>
+          <div><label>মোবাইল নম্বৰ (ঐচ্ছিক, ভাৰতীয় ফৰ্মেট)</label><input id="fMobile" type="tel" maxlength="15" placeholder="+91 9707521351"></div>
+          <div><label>ঠিকনা / পেছাৰ বিৱৰণ (ঐচ্ছিক)</label><input id="fPlace" maxlength="120" placeholder="যেনে: ধুবুৰী / শিক্ষক"></div>
+          <div><label>সম্পৰ্ক / বিৱৰণ (ঐচ্ছিক)</label><input id="fNote" maxlength="120" placeholder="যেনে: পুত্ৰ, কন্যা"></div>
+          <div style="grid-column:1/-1">
+            <label>মূল সদস্যৰ ফটো (ঐচ্ছিক — বাওঁ বক্সত দেখুৱাব)</label>
+            <div class="phrow">
+              <div class="phprev" id="phPrev">👤</div>
+              <label class="fbtn">📷 মূল ফটো বাছক<input type="file" id="fPhoto" accept="image/*" hidden></label>
+              <button type="button" class="b gray hidden" id="phDel">✖ ফটো আঁতৰাওক</button>
+            </div>
+          </div>
+          <div style="grid-column:1/-1">
+            <label>সহধৰ্মিণীৰ ফটো (ঐচ্ছিক — সোঁ বক্সত 💖 সহ দেখুৱাব)</label>
+            <div class="phrow">
+              <div class="phprev" id="spPhPrev">👤</div>
+              <label class="fbtn" style="background:var(--blue)">📷 সহধৰ্মিণীৰ ফটো বাছক<input type="file" id="fSpousePhoto" accept="image/*" hidden></label>
+              <button type="button" class="b gray hidden" id="spPhDel">✖ ফটো আঁতৰাওক</button>
+            </div>
+          </div>
+        </div>
+        <input class="hp" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">
+        <div class="btns">
+          <button class="b" id="fSubmit" type="submit">➕ যোগ কৰক</button>
+          <button class="b gray hidden" id="fCancel" type="button">✖ এডিট বাতিল</button>
+        </div>
+      </form>
+      <p class="hint" id="formHint"></p>
+    </div>
+
+    <div class="panel">
+      <h2>📋 সকলো সদস্য <small id="count" style="color:var(--muted);font-weight:400"></small></h2>
+      <div class="btns" style="margin:0 0 8px">
+        <button class="b gray" id="btnExpand">সকলো খোলক</button>
+        <button class="b gray" id="btnCollapse">সকলো বন্ধ কৰক</button>
+        <button class="b gray" id="btnReload">🔄 ৰিফ্ৰেছ</button>
+      </div>
+      <p class="hint" style="margin:0 0 8px">💡 কোনো নামত <b>লং প্ৰেছ</b> (চেপি ধৰি ৰাখক) কৰিলে সদস্য যোগ / এডিট / ডিলিটৰ মেনু আহিব। ডেস্কটপত ৰাইট-ক্লিকো কাম কৰে।</p>
+      <div class="list" id="listBox"></div>
+    </div>
+  </section>
+
+  <!-- ===== ইণ্টাৰএক্টিভ ট্ৰি ===== -->
+  <section id="treeView" class="hidden">
+    <div class="panel noprint" style="padding:10px 14px"><span class="hint" style="margin:0">☝️ টানি সৰাওক • দুটা আঙুলি / স্ক্ৰল কৰি জুম • নামত টেপ কৰিলে বিৱৰণ</span></div>
+    <div class="tvbox" id="tvbox">
+      <div class="tvinner" id="tvInner"></div>
+      <div class="tvctl"><button id="tvIn" title="জুম ইন">＋</button><button id="tvOut" title="জুম আউট">−</button><button id="tvFit" title="স্ক্ৰীনত ফিট">⤢</button></div>
+    </div>
+  </section>
+
+  <!-- ===== A4 ===== -->
+  <section id="pageView" class="hidden">
+    <div class="panel noprint">
+      <div class="btns" style="margin-top:0">
+        <button class="b" id="btnPdf">📥 PDF</button>
+        <button class="b alt" id="btnShare">📤 শ্বেয়াৰ</button>
+        <button class="b blue" id="btnPng">🖼️ ছবি (PNG)</button>
+        <button class="b gray" id="btnPrint">🖨️ প্ৰিণ্ট</button>
+        <button class="b gray" id="btnOrient">🔄 Landscape</button>
+        <button class="b gray" id="btnMode">সম্পূৰ্ণ ট্ৰি চাওক</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </div>
+    <div class="stage-wrap"><div class="stage" id="stage">
+      <div class="page p" id="page">
+        <div class="ptitle" id="pTitle"></div>
+        <div class="psub" id="pSub"></div>
+        <div class="prule"></div>
+        <div class="pbody" id="pBody"><div class="treewrap" id="pTree"></div></div>
+        <div class="pfoot"><div class="ft" id="pFoot"></div><div class="pqr" id="pQr"></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ===== টুলছ ===== -->
+  <section id="toolsView" class="hidden">
+    <div class="panel">
+      <h2>🔗 শ্বেয়াৰ কৰক</h2>
+      <div class="urlbox"><input id="shareUrl" readonly><button class="b" id="btnCopyLink">কপি</button></div>
+      <div class="btns">
+        <button class="b" id="btnWa" style="background:#25a35a">💬 WhatsApp</button>
+        <button class="b blue" id="btnNative">📤 আন এপত</button>
+      </div>
+      <div class="qrbox" id="qrBox"></div>
+      <p class="hint" id="fileWarn"></p>
+    </div>
+    <div class="panel">
+      <h2>💾 ডাউনলোড আৰু সংৰক্ষণ</h2>
+      <div class="btns" style="margin-top:0">
+        <button class="b" id="btnSnap">📦 অফলাইন কপি (HTML)</button>
+        <button class="b blue" id="btnCsv">📊 Excel (CSV)</button>
+        <button class="b blue" id="btnGed">🧬 GEDCOM</button>
+        <button class="b gray" id="btnJson">{ } JSON</button>
+      </div>
+      <p class="hint"><b>অফলাইন কপি</b> এটা স্বয়ংসম্পূৰ্ণ ফাইল — ইণ্টাৰনেট/ছাৰ্ভাৰ নাথাকিলেও যিকোনো ব্ৰাউজাৰত খুলি সম্পূৰ্ণ বংশ তালিকা চাব পাৰি। <b>GEDCOM</b> বিশ্বৰ সকলো বংশ তালিকা ছফ্টৱেৰৰ (Ancestry, MyHeritage, Gramps) মানক ফৰ্মেট।</p>
+    </div>
+    <div class="panel">
+      <h2>♾️ আজীৱন চোৱাৰ ব্যৱস্থা</h2>
+      <ul class="tip">
+        <li><b>অনলাইন ঠিকনা:</b> ফাইলটো GitHub Pages বা Netlify-ত বিনামূলীয়াকৈ আপলোড কৰিলে স্থায়ী লিংক পাব।</li>
+        <li><b>তথ্য সুৰক্ষা:</b> Google Sheet-ত সকলো তথ্য জমা থাকে; সাপ্তাহিক অটো-বেকআপ Drive-ত কপি ৰাখে।</li>
+        <li><b>ছাৰ্ভাৰ অবিহনেও:</b> "অফলাইন কপি" ফাইলটো পৰিয়ালৰ সকলোকে দিয়ক, Drive/Pen-drive-ত ৰাখক।</li>
+        <li><b>কাগজত:</b> A4 পৃষ্ঠাৰ PDF প্ৰিণ্ট কৰিলে তলৰ QR স্কেন কৰি সদায় অনলাইন ভাৰ্ছনলৈ যাব পাৰিব।</li>
+        <li>এই ডিভাইচত এবাৰ খুলিলে ইণ্টাৰনেট নাথাকিলেও শেষৰ তথ্য দেখা যায়।</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ব্যক্তিৰ বিৱৰণ আৰু মেনু (টেপ / লং-প্ৰেছ) -->
+<div class="ctxov hidden" id="ctxov">
+  <div class="ctx" id="ctx">
+    <div class="ctxt" id="ctxt"></div>
+    <div class="pinfo" id="pinfo"></div>
+    <button data-c="lineage">🔍 বংশধাৰা চাওক</button>
+    <button data-c="add">➕ সদস্য যোগ (এওঁৰ সন্তান)</button>
+    <button data-c="sib" id="cSib">👫 ভাতৃ/ভগ্নী যোগ (একে পিতৃ/মাতৃৰ সন্তান)</button>
+    <button data-c="edit" id="cEdit">✏️ এডিট</button>
+    <button data-c="del" id="cDel" class="dng">🗑️ ডিলিট</button>
+    <button data-c="up" id="cUp">⬆️ ওপৰত বাদ পৰা পিতৃ/মাতৃ যোগ</button>
+    <button data-c="move" id="cMove">🔀 আন পিতৃ/মাতৃৰ অধীনত সৰাওক</button>
+    <button data-c="approve" id="cApprove" class="okb hidden">✅ অনুমোদন কৰক</button>
+    <button data-c="rel">🧬 সম্পৰ্ক নিৰ্ণয়ত লওক (A)</button>
+    <button data-c="link">🔗 এওঁৰ লিংক কপি</button>
+    <button data-c="close" class="cancel">বন্ধ কৰক</button>
+  </div>
+</div>
+
+<!-- সৰোৱাৰ ডায়লগ -->
+<div class="ctxov hidden" id="mvov">
+  <div class="ctx">
+    <div class="ctxt" id="mvT"></div>
+    <div class="pinfo">নতুন পিতৃ/মাতৃ বাছক। এই সদস্য আৰু তেখেতৰ সকলো বংশধৰ একেলগে সৰি যাব; প্ৰজন্ম নম্বৰ স্বয়ংক্ৰিয়ভাৱে ঠিক হ'ব।</div>
+    <select id="mvSel"></select>
+    <button data-m="ok" class="okb">✅ সৰাওক</button>
+    <button data-m="close" class="cancel">বন্ধ কৰক</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy">⏳ অনুগ্ৰহ কৰি অপেক্ষা কৰক…</div>
+<script type="application/json" id="snapshot">null</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ================== ছেটিংছ ================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxC_H9AlCbOQVd7VMdgSwH3L-7eUHLQxETtxrZPuQJbAF_xzwk2sHR-POaE7HvseD285w/exec';
+const TITLE   = 'আমাৰ বংশ তালিকা';
+/* ============================================ */
+
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const toAscii=s=>String(s||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const YEAR=new Date().getFullYear();
+let SNAP=null;try{SNAP=JSON.parse($('snapshot').textContent)}catch(e){}
+const STATIC=!API_URL&&!!(SNAP&&SNAP.people), DEMO=!API_URL&&!STATIC;
+const LK='familyTreeDemo_v3', CK='ft_cache_v3', LS='familyTreeDemoSet_v1';
+const COLORS=['#2f6f4f','#c0612b','#3566a8','#8a4f9e','#b3372f','#0f8b8d'];
+
+let people=[], admin=false, pw='', selected=null, editingId=null, orient='p', pageMode='lineage', hidePending=false, settings={approval:true}, formPhoto, formSpousePhoto, insertId=null, moveId=null;
+let sheetId=null, sheetOpenedAt=0, offline=false, cacheTime=0, curView='home';
+const expanded=new Set();
+
+/* ---------- সহায়ক ---------- */
+const isPend=p=>p&&p.status==='pending';
+const vis=p=>!(hidePending&&isPend(p));
+const byId=id=>people.find(p=>p.id===id);
+const kids=id=>people.map((p,i)=>[p,i]).filter(x=>x[0].parent===id&&vis(x[0])).sort((a,b)=>(a[0].created||'').localeCompare(b[0].created||'')||a[1]-b[1]).map(x=>x[0]);
+function ancestors(id){const out=[];let p=byId(id),n=0;while(p&&p.parent&&n++<500){p=byId(p.parent);if(p)out.unshift(p)}return out}
+function descIds(id,list){const s=new Set([id]);let g=true;while(g){g=false;(list||people).forEach(p=>{if(p.parent&&s.has(p.parent)&&!s.has(p.id)){s.add(p.id);g=true}})}return s}
+function chainIds(id,list){const l=list||people,out=[];let p=l.find(x=>x.id===id),n=0;while(p&&n++<500){out.push(p.id);p=p.parent?l.find(x=>x.id===p.parent):null}return out}
+const genOf=id=>chainIds(id).length;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3200)}
+
+/* তাৰিখ (dd-mm-yyyy) আৰু মোবাইল */
+function dateCl(s){
+  if(s==null)return'';
+  s=toAscii(String(s)).trim();
+  if(!s)return'';
+  const iso=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+  if(iso)return`${iso[3].padStart(2,'0')}/${iso[2].padStart(2,'0')}/${iso[1]}`;
+  const dmy=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);
+  if(dmy){
+    let a=+dmy[1],b=+dmy[2],y=dmy[3];
+    if(a<=12&&b>12){const t=a;a=b;b=t;}
+    return`${String(a).padStart(2,'0')}/${String(b).padStart(2,'0')}/${y}`;
+  }
+  const y=s.match(/^(\d{4})$/);
+  if(y)return y[1];
+  const dt=new Date(s);
+  if(!isNaN(dt.getTime())&&/[A-Za-z]/.test(s)){
+    return`${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`;
+  }
+  const digits=s.replace(/\D/g,'');
+  if(digits.length===8){
+    return`${digits.slice(0,2)}/${digits.slice(2,4)}/${digits.slice(4,8)}`;
+  }
+  return'';
+}
+function fmtDate(s){
+  if(!s)return'';
+  const c=dateCl(s);
+  return c||'';
+}
+function extractYear(s){
+  if(!s)return 0;
+  const c=dateCl(s);
+  const m=c.match(/(\d{4})/);
+  return m?+m[1]:0;
+}
+function mobCl(s){
+  const d=toAscii(s).replace(/[^\d+]/g,'');
+  if(!d)return'';
+  const digits=d.replace(/\D/g,'');
+  if(digits.length===10)return'+91 '+digits;
+  if(digits.length===12&&digits.startsWith('91'))return'+91 '+digits.slice(2);
+  return d.slice(0,15);
+}
+function mobHref(s){
+  const d=toAscii(s).replace(/\D/g,'');
+  if(!d)return'';
+  if(d.length===10)return'tel:+91'+d;
+  if(d.length===12&&d.startsWith('91'))return'tel:+'+d;
+  return'tel:'+d;
+}
+const photoOk=s=>{
+  if(typeof s!=='string'||!s)return'';
+  s=s.trim();
+  if(s.length<=250000&&/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+\/=]+$/i.test(s))return s;
+  if(/^https?:\/\//i.test(s)&&s.length<=2000)return s;
+  return'';
+};
+const spPhotoOf=p=>{
+  if(!p)return'';
+  const raw=p.spousePhoto||p.spouse_photo||p.spousephoto||p.spouseImg||p.wifePhoto||p.husbandPhoto||'';
+  if(!raw)return'';
+  const s=String(raw).trim();
+  if(/^data:image\//i.test(s)||/^https?:\/\//i.test(s))return s;
+  if(/^[A-Za-z0-9+\/=]{40,}$/.test(s))return'data:image/jpeg;base64,'+s;
+  return s;
+};
+function normPeople(list){
+  return (list||[]).map(p=>{
+    const sp=spPhotoOf(p);
+    return Object.assign({},p,{
+      spousePhoto:sp,
+      born:dateCl(p.born),
+      died:dateCl(p.died)
+    });
+  });
+}
+
+function toIsoDate(s){
+  if(!s)return'';
+  const c=dateCl(s);
+  const m=c.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if(m)return`${m[3]}-${m[2]}-${m[1]}`;
+  const y=c.match(/^(\d{4})$/);
+  return y?`${y[1]}-01-01`:'';
+}
+function updateDatePreviews(){
+  const b=dateCl($('fBorn').value), d=dateCl($('fDied').value);
+  if($('fBornPrev'))$('fBornPrev').textContent=b?`dd/mm/yyyy: ${b}`:'';
+  if($('fDiedPrev'))$('fDiedPrev').textContent=d?`dd/mm/yyyy: ${d}`:'';
+  const sb=$('fSpouseBorn')?dateCl($('fSpouseBorn').value):'', sd=$('fSpouseDied')?dateCl($('fSpouseDied').value):'';
+  if($('fSpouseBornPrev'))$('fSpouseBornPrev').textContent=sb?`dd/mm/yyyy: ${sb}`:'';
+  if($('fSpouseDiedPrev'))$('fSpouseDiedPrev').textContent=sd?`dd/mm/yyyy: ${sd}`:'';
+}
+
+function yrs(p){
+  const b=fmtDate(p.born), d=fmtDate(p.died);
+  if(b&&d)return`${b} – ${d}`;
+  if(b)return`জন্ম: ${b}`;
+  if(d)return`মৃত্যু: ${d}`;
+  return'';
+}
+function ageTxt(p){
+  const by=extractYear(p.born);
+  if(!by)return'';
+  const dy=extractYear(p.died);
+  const a=(dy||YEAR)-by;
+  if(a<0||a>150)return'';
+  return dy?`মৃত্যুকালত বয়স ${bn(a)} বছৰ`:`বয়স ${bn(a)} বছৰ`;
+}
+const approved=()=>people.filter(p=>!isPend(p));
+function withHidden(fn){hidePending=true;try{return fn()}finally{hidePending=false}}
+function pageUrl(id){const u=location.href.split('#')[0];return id?u+'#p='+id:u}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('কপি হ\'ল ✔')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('কপি হ\'ল ✔')}catch(_){prompt('কপি কৰক:',t)}ta.remove()}}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- API / ডেমো ---------- */
+function sample(){const t=n=>new Date(Date.now()-n*864e5).toISOString();return[
+ {id:'p1',name:'আব্দুল কৰিম',spouse:'ৰহিমা বেগম',note:'মূল পূৰ্বপুৰুষ',born:'12-03-1920',died:'15-08-1995',mobile:'',place:'গাঁও: দক্ষিণপাৰা',parent:null,status:'approved',created:t(90)},
+ {id:'p2',name:'আব্দুৰ ৰহমান',spouse:'ছালমা খাতুন',note:'পুত্ৰ',born:'05-07-1948',died:'',mobile:'+91 9707521351',place:'শিক্ষক',parent:'p1',status:'approved',created:t(80)},
+ {id:'p3',name:'আব্দুল হালিম',spouse:'নাছিমা',note:'পুত্ৰ',born:'1952',died:'2019',mobile:'',place:'কৃষক',parent:'p1',status:'approved',created:t(70)},
+ {id:'p4',name:'ৰাশ্বেদ ৰহমান',spouse:'',note:'পুত্ৰ',born:'22-11-1978',died:'',mobile:'',place:'গুৱাহাটী / অভিযন্তা',parent:'p2',status:'approved',created:t(30)},
+ {id:'p5',name:'ৰুমনা ৰহমান',spouse:'',note:'কন্যা',born:'1982',died:'',mobile:'',place:'যোৰহাট / চিকিৎসক',parent:'p2',status:'approved',created:t(20)},
+ {id:'p6',name:'ছাব্বিৰ হালিম',spouse:'',note:'পুত্ৰ',born:'1980',died:'',mobile:'',place:'ধুবুৰী',parent:'p3',status:'approved',created:t(10)}]}
+function localSend(d){
+  let l=JSON.parse(localStorage.getItem(LK)||'null')||sample();
+  const isA=d.password==='9707', cl=s=>String(s||'').trim().replace(/[\r\n]+/g,' ').slice(0,120);
+  const out=()=>isA?l:l.filter(p=>p.status!=='pending');
+  let st={approval:true};try{st=Object.assign(st,JSON.parse(localStorage.getItem(LS)||'null')||{})}catch(e){}
+  const done=()=>{localStorage.setItem(LK,JSON.stringify(l));return{ok:true,people:out(),settings:st}};
+  const approve=ids=>l.forEach(p=>{if(ids.has(p.id))p.status='approved'});
+  const fl=()=>({name:cl(d.name),spouse:cl(d.spouse),note:cl(d.note),place:cl(d.place),born:dateCl(d.born),died:dateCl(d.died),mobile:mobCl(d.mobile)});
+  if(d.action==='login')return isA?{ok:true}:{ok:false,error:'পাছৱৰ্ড ভুল (ডেমো: 9707)'};
+  if(d.action==='add'){
+    if(d.hp)return{ok:true,people:out()};
+    const f=fl();if(!f.name)return{ok:false,error:'নাম দিয়ক'};
+    const par=d.parent?l.find(p=>p.id===d.parent):null;
+    if(d.parent&&!par)return{ok:false,error:'অভিভাৱক পোৱা নগ\'ল'};
+    if(par&&!isA&&par.status==='pending')return{ok:false,error:'এই সদস্য এতিয়াও অনুমোদিত নহয়'};
+    if(!d.parent&&!isA&&l.length)return{ok:false,error:'কাৰ সন্তান তাক বাছক'};
+    if(!isA&&l.some(p=>(p.parent||null)===(d.parent||null)&&p.name.toLowerCase()===f.name.toLowerCase()))return{ok:false,error:'এই নামটো এই শাখাত আগৰে পৰা আছে (বা অনুমোদনৰ অপেক্ষাত)'};
+    l.push({id:'p'+Date.now().toString(36),...f,photo:photoOk(d.photo),spousePhoto:photoOk(d.spousePhoto),parent:d.parent||null,status:(isA||!st.approval)?'approved':'pending',created:new Date().toISOString()});
+    if(isA&&par&&par.status==='pending')approve(new Set(chainIds(par.id,l)));
+    return done();
+  }
+  if(!isA)return{ok:false,error:'কেৱল এডমিনেহে এই কাম কৰিব পাৰিব'};
+  if(d.action==='list')return{ok:true,people:l,settings:st};
+  if(d.action==='approve'){if(!l.find(p=>p.id===d.id))return{ok:false,error:'সদস্য পোৱা নগ\'ল'};approve(new Set(chainIds(d.id,l)));return done()}
+  if(d.action==='approveAll'){approve(new Set(l.filter(p=>p.status==='pending').map(p=>p.id)));return done()}
+  if(d.action==='setSetting'){if(d.key!=='approval')return{ok:false,error:'অজ্ঞাত ছেটিং'};st.approval=!!d.value;localStorage.setItem(LS,JSON.stringify(st));return{ok:true,settings:st}}
+  if(d.action==='update'){
+    const p=l.find(x=>x.id===d.id),f=fl();if(!p||!f.name)return{ok:false,error:'তথ্য সঠিক নহয়'};
+    if(d.parent&&descIds(d.id,l).has(d.parent))return{ok:false,error:'নিজৰ বংশধৰৰ সন্তান কৰিব নোৱাৰি'};
+    Object.assign(p,f,{parent:d.parent||null});
+    if(d.photo!==undefined)p.photo=photoOk(d.photo);
+    if(d.spousePhoto!==undefined)p.spousePhoto=photoOk(d.spousePhoto);
+    return done();
+  }
+  if(d.action==='move'){
+    const p=l.find(x=>x.id===d.id),np=d.parent?l.find(x=>x.id===d.parent):null;
+    if(!p)return{ok:false,error:'সদস্য পোৱা নগ\'ল'};
+    if(d.parent&&!np)return{ok:false,error:'অভিভাৱক পোৱা নগ\'ল'};
+    if(np&&descIds(p.id,l).has(np.id))return{ok:false,error:'নিজৰ বা নিজৰ বংশধৰৰ সন্তান কৰিব নোৱাৰি'};
+    if(np&&np.status==='pending'&&p.status!=='pending')return{ok:false,error:'নতুন পিতৃ/মাতৃ এতিয়াও অনুমোদিত নহয় — আগতে অনুমোদন কৰক'};
+    p.parent=np?np.id:null;return done();
+  }
+  if(d.action==='insertAbove'){
+    const t=l.find(x=>x.id===d.id),f=fl();
+    if(!t)return{ok:false,error:'সদস্য পোৱা নগ\'ল'};if(!f.name)return{ok:false,error:'নাম দিয়ক'};
+    const nid='p'+Date.now().toString(36)+'i';
+    l.push({id:nid,...f,photo:photoOk(d.photo),spousePhoto:photoOk(d.spousePhoto),parent:t.parent||null,status:t.status==='pending'?'pending':'approved',created:new Date().toISOString()});
+    t.parent=nid;return done();
+  }
+  if(d.action==='delete'){const s=descIds(d.id,l);l=l.filter(p=>!s.has(p.id));return done()}
+  return{ok:false,error:'অজ্ঞাত অনুৰোধ'};
+}
+function saveCache(list){const L=list.filter(p=>p.status!=='pending');try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),people:L}))}catch(e){try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),people:L.map(p=>Object.assign({},p,{photo:'',spousePhoto:''}))}))}catch(_){}}}
+function loadCache(){try{return JSON.parse(localStorage.getItem(CK))}catch(e){return null}}
+async function fetchPeople(){
+  if(STATIC){cacheTime=SNAP.t||0;return normPeople(SNAP.people)}
+  if(DEMO){const l=JSON.parse(localStorage.getItem(LK)||'null')||sample();try{settings=Object.assign({approval:true},JSON.parse(localStorage.getItem(LS)||'null')||{})}catch(e){}const out=admin?l:l.filter(p=>p.status!=='pending');return normPeople(out)}
+  try{
+    let list;
+    if(admin&&pw){const r=await send({action:'list',password:pw});if(r.ok){list=r.people;if(r.settings)settings=r.settings}}
+    if(!list){const r=await fetch(API_URL+(API_URL.includes('?')?'&':'?')+'t='+Date.now());const d=await r.json();if(!d.ok)throw new Error(d.error||'ল\'ড কৰিব নোৱাৰি');list=d.people;if(d.settings)settings=d.settings}
+    const norm=normPeople(list);offline=false;saveCache(norm);return norm;
+  }catch(e){
+    const c=loadCache()||(SNAP&&SNAP.people?SNAP:null);
+    if(c&&c.people){offline=true;cacheTime=c.t||0;return c.people}
+    throw e;
+  }
+}
+async function send(payload){
+  if(DEMO)return localSend(payload);
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  return r.json();
+}
+async function act(payload,okMsg){
+  if(STATIC){toast('এইটো কেৱল চোৱাৰ কপি; সলনি কৰিব নোৱাৰি');return false}
+  if(offline){toast('ইণ্টাৰনেট/ছাৰ্ভাৰ নাই — এতিয়া সলনি কৰিব নোৱাৰি');return false}
+  $('busy').classList.add('on');
+  try{
+    const res=await send(payload);
+    if(!res.ok){toast(res.error||'কামটো কৰিব নোৱাৰি');return false}
+    if(res.settings)settings=res.settings;
+    if(res.people){people=normPeople(res.people);saveCache(people);if(selected&&!byId(selected))selected=null}
+    if(okMsg)toast(okMsg);renderAll();return true;
+  }catch(e){toast('ছাৰ্ভাৰৰ সৈতে সংযোগ কৰিব নোৱাৰি। ইণ্টাৰনেট আৰু API_URL চাওক।');return false}
+  finally{$('busy').classList.remove('on')}
+}
+
+/* ---------- দ্বৈত ফটো ফ্ৰেম HTML ---------- */
+function photoPairHtml(p){
+  const spImg=spPhotoOf(p);
+  const hasMain=!!p.photo, hasSp=!!spImg, hasSpName=!!p.spouse;
+  if(!hasMain&&!hasSp&&!hasSpName)return'';
+  const mainBox=`<div class="phbox">${hasMain?`<img src="${esc(p.photo)}" alt="">`:'👤'}</div>`;
+  if(hasSp||hasSpName){
+    const spBox=`<div class="phbox">${hasSp?`<img src="${esc(spImg)}" alt="">`:'👤'}</div>`;
+    return `<div class="phpair">${mainBox}<span class="phheart">💖</span>${spBox}</div>`;
+  }
+  return `<div class="phpair">${mainBox}</div>`;
+}
+
+/* ---------- ট্ৰি HTML ---------- */
+function spouseYrs(p){
+  const b=fmtDate(p.spouseBorn), d=fmtDate(p.spouseDied);
+  if(b&&d)return`${b} – ${d}`;
+  if(b)return`জন্ম: ${b}`;
+  if(d)return`মৃত্যু: ${d}`;
+  return'';
+}
+function nodeHtml(p,depth,focus){
+  const pe=isPend(p)&&!hidePending,y=yrs(p),sy=spouseYrs(p);
+  const sep=(p.spouse||p.note)?'<hr class="node-div">':'';
+  return `<div class="node${focus?' focus':''}${pe?' pend':''}" data-id="${esc(p.id)}" style="--c:${COLORS[depth%COLORS.length]}"><div class="gn">প্ৰজন্ম ${bn(genOf(p.id))}</div>${photoPairHtml(p)}<div class="n">${esc(p.name)}</div>${y?`<div class="t dt">${y}</div>`:''}${sep}${p.spouse?`<div class="s">💖 ${esc(p.spouse)}</div>${sy?`<div class="t sp-dt">${sy}</div>`:''}`:''}${p.note?`<div class="t">${esc(p.note)}</div>`:''}${pe?'<div class="pt">⏳ অনুমোদনৰ অপেক্ষাত</div>':''}</div>`;
+}
+function treeHtml(rootIds,kidsFn,focusId,startDepth){
+  const rec=(id,d)=>{const p=byId(id),ks=kidsFn(id);
+    return `<li>${nodeHtml(p,d,id===focusId)}${ks.length?'<ul>'+ks.map(k=>rec(k.id,d+1)).join('')+'</ul>':''}</li>`};
+  return '<ul class="tree">'+rootIds.map(i=>rec(i,startDepth||0)).join('')+'</ul>';
+}
+function lineageHtml(id){
+  const chain=ancestors(id).map(a=>a.id);chain.push(id);
+  const next={};chain.forEach((c,i)=>next[c]=chain[i+1]);
+  return treeHtml([chain[0]],pid=>next[pid]?[byId(next[pid])]:kids(pid),id,0);
+}
+const fullHtml=()=>treeHtml(kids(null).map(p=>p.id),kids,null,0);
+
+/* ---------- ৰেণ্ডাৰ ---------- */
+function parentLabel(p){const pp=p.parent&&byId(p.parent);return`${p.name}${p.spouse?' & '+p.spouse:''}${isPend(p)?' ⏳':''} — ${pp?'পিতৃ/মাতৃ: '+pp.name:'মূল সদস্য'}`}
+function renderForm(){
+  const sel=$('fParent'),cur=sel.value;
+  let ex=new Set();if(editingId)ex=descIds(editingId);
+  const opts=[];
+  if(admin||!people.length)opts.push('<option value="">— মূল সদস্য (কাৰো সন্তান নহয়) —</option>');
+  else opts.push('<option value="" disabled>— বাছক —</option>');
+  people.filter(p=>!ex.has(p.id)).forEach(p=>opts.push(`<option value="${esc(p.id)}">${esc(parentLabel(p))}</option>`));
+  sel.innerHTML=opts.join('');
+  if(cur&&[...sel.options].some(o=>o.value===cur))sel.value=cur;
+  else if(!admin&&people.length&&!editingId)sel.selectedIndex=0;
+  $('formTitle').textContent=editingId?'✏️ সদস্যৰ তথ্য সম্পাদনা':'➕ নতুন সদস্য যোগ কৰক';
+  $('fSubmit').textContent=editingId?'💾 আপডেট কৰক':'➕ যোগ কৰক';
+  $('fSubmit').className='b'+(editingId?' blue':'');
+  $('fCancel').classList.toggle('hidden',!editingId);
+  $('formHint').textContent=admin?'এডমিন হিচাপে যোগ কৰা নাম পোনপটীয়াকৈ প্ৰকাশিত হ\'ব।':(settings.approval!==false?'যিকোনো লোকে নাম যোগ কৰিব পাৰিব। নতুন নাম এডমিনৰ অনুমোদনৰ পিছত সকলোৱে দেখিব। এডিট আৰু ডিলিট কেৱল এডমিনে কৰিব পাৰিব।':'যিকোনো লোকে নাম যোগ কৰিব পাৰিব; নাম লগে লগে সকলোৱে দেখিব। এডিট আৰু ডিলিট কেৱল এডমিনে কৰিব পাৰিব।');
+  const tp=insertId&&byId(insertId);
+  if(insertId&&!tp)insertId=null;
+  sel.disabled=!!tp;
+  if(tp){
+    sel.value=tp.parent||'';
+    $('formTitle').textContent='⬆️ "'+tp.name+'"-ৰ ওপৰত বাদ পৰা সদস্য যোগ';
+    $('fSubmit').textContent='⬆️ যোগ কৰক';
+    $('formHint').textContent='নতুন সদস্য "'+tp.name+'"-ৰ পিতৃ/মাতৃ হিচাপে বহিব; "'+tp.name+'" আৰু তেখেতৰ সকলো বংশধৰ তেখেতৰ অধীনত থাকিব। সকলোৰে প্ৰজন্ম নম্বৰ নিজে নিজে ঠিক হ\'ব।';
+  }
+  $('fCancel').classList.toggle('hidden',!editingId&&!tp);
+}
+function listHtml(parent){
+  const ks=kids(parent);if(!ks.length)return'';
+  return'<ul>'+ks.map(p=>{
+    const has=kids(p.id).length>0,open=expanded.has(p.id),y=yrs(p),mh=mobHref(p.mobile);
+    return`<li><div class="row${selected===p.id?' sel':''}" data-id="${esc(p.id)}">
+      <span class="tg" data-act="toggle">${has?(open?'▼':'▶'):'•'}</span>${p.photo?`<img class="th" src="${esc(p.photo)}" alt="">`:`<span class="dot"></span>`}
+      <span class="nm" data-act="toggle">${esc(p.name)}</span>
+      ${p.spouse?`<span class="sp">💖 ${esc(p.spouse)}</span>`:''}${y?`<span class="yr">${y}</span>`:''}${p.mobile?`<span class="mob"><a href="${esc(mh)}">📞 ${esc(p.mobile)}</a></span>`:''}${p.note?`<span class="nt">${esc(p.note)}</span>`:''}${isPend(p)?'<span class="ptag">⏳ অনুমোদনৰ অপেক্ষাত</span>':''}
+      <span class="acts"><button data-act="lineage" title="বংশধাৰা">🔍</button><button data-act="addchild" title="সন্তান যোগ">➕</button>${admin?(isPend(p)?'<button data-act="approve" title="অনুমোদন">✅</button>':'')+'<button data-act="edit" title="এডিট">✏️</button><button data-act="del" title="ডিলিট">🗑️</button>':''}</span></div>${open?listHtml(p.id):''}</li>`}).join('')+'</ul>';
+}
+function renderPending(){
+  const pend=admin?people.filter(isPend):[];
+  $('pendPanel').classList.toggle('hidden',!pend.length);
+  $('pendCount').textContent=pend.length?`(${bn(pend.length)} জন)`:'';
+  $('pendList').innerHTML=pend.map(p=>{const pp=p.parent&&byId(p.parent);
+    return`<div class="pitem" data-id="${esc(p.id)}"><div class="who"><b>${esc(p.name)}</b>${p.spouse?' 💖 '+esc(p.spouse):''}${p.note?' • '+esc(p.note):''}<small>${pp?'কাৰ সন্তান: '+esc(pp.name):'মূল সদস্য হিচাপে'}</small></div><button class="ok" data-act="approve">✅ অনুমোদন</button><button class="no" data-act="reject">❌ বাতিল</button></div>`}).join('');
+}
+function renderLineage(){
+  const box=$('lineageBox'),p=selected&&byId(selected);
+  if(!p){box.classList.add('hidden');return}
+  box.classList.remove('hidden');
+  const anc=ancestors(p.id),dc=descIds(p.id).size-1;
+  $('chain').innerHTML=anc.map(a=>`<span class="chip" data-id="${esc(a.id)}">${esc(a.name)} <small>(${bn(genOf(a.id))})</small></span> <b>→</b> `).join('')+`<span class="chip me">${esc(p.name)} <small>(${bn(anc.length+1)})</small></span>`+`<div style="font-size:12px;color:var(--muted)">পূৰ্বপুৰুষ: ${bn(anc.length)} জন • বংশধৰ: ${bn(dc)} জন • প্ৰজন্ম: ${bn(anc.length+1)}</div>`;
+  $('lineTree').innerHTML=lineageHtml(p.id);
+}
+function renderStats(){
+  const L=approved(),n=L.length,dead=L.filter(p=>p.died).length;
+  const gens={};let mg=0;L.forEach(p=>{const g=genOf(p.id);gens[g]=(gens[g]||0)+1;if(g>mg)mg=g});
+  $('stats').innerHTML=[['👥',n,'মুঠ সদস্য'],['🌿',mg,'প্ৰজন্ম'],['💚',n-dead,'জীৱিত'],['🕊️',dead,'প্ৰয়াত']].map(s=>`<div class="stat"><div class="ic">${s[0]}</div><div class="nu">${bn(s[1])}</div><div class="lb">${s[2]}</div></div>`).join('');
+  const mx=Math.max(1,...Object.values(gens));
+  $('genBars').innerHTML=mg?Object.keys(gens).sort((a,b)=>a-b).map(g=>`<div class="br"><span class="l">${bn(g)} নং প্ৰজন্ম</span><div class="f" style="width:${Math.round(gens[g]/mx*100)*0.62+4}%"></div><b>${bn(gens[g])}</b></div>`).join(''):'<p class="hint">কোনো তথ্য নাই</p>';
+  const rc=L.filter(p=>p.created).sort((a,b)=>b.created.localeCompare(a.created)).slice(0,6);
+  $('recent').innerHTML=rc.length?rc.map(p=>`<div class="ri" data-id="${esc(p.id)}"><span class="dot"></span><b>${esc(p.name)}</b>${p.note?`<span class="nt">${esc(p.note)}</span>`:''}<small>${new Date(p.created).toLocaleDateString('as-IN')}</small></div>`).join(''):'<p class="hint">এতিয়াও একো নাই</p>';
+}
+const relMap={};
+function renderRelOptions(){
+  Object.keys(relMap).forEach(k=>delete relMap[k]);
+  const L=approved();
+  $('dl').innerHTML=L.map(p=>{const pp=p.parent&&byId(p.parent);let lb=`${p.name} — ${pp?pp.name+'-ৰ সন্তান':'মূল সদস্য'}`;if(relMap[lb])lb+=' #'+p.id;relMap[lb]=p.id;return`<option value="${esc(lb)}">`}).join('');
+}
+function renderBanners(){
+  $('demoBanner').classList.toggle('hidden',!DEMO);
+  const ob=$('offBanner'),d=cacheTime?new Date(cacheTime).toLocaleString('as-IN'):'';
+  if(STATIC){ob.textContent=`📦 এইটো কেৱল চোৱাৰ সংৰক্ষিত কপি${d?' ('+d+' লৈকে)':''}। নতুন তথ্য চাবলৈ মূল ৱেবছাইটলৈ যাওক।`;ob.classList.remove('hidden')}
+  else if(offline){ob.textContent=`📴 ছাৰ্ভাৰৰ সৈতে সংযোগ হোৱা নাই — সংৰক্ষিত কপি দেখুওৱা হৈছে${d?' ('+d+')':''}। এই অৱস্থাত নাম যোগ/সলনি কৰিব নোৱাৰি।`;ob.classList.remove('hidden')}
+  else ob.classList.add('hidden');
+}
+function renderAll(){
+  $('siteTitle').textContent=TITLE;document.title=TITLE;
+  renderBanners();
+  $('adminBtn').classList.toggle('hidden',STATIC);
+  $('formPanel').classList.toggle('hidden',STATIC);
+  $('adminBtn').textContent=admin?'🔓 এডমিন (লগআউট)':'🔐 এডমিন';
+  $('adminBtn').classList.toggle('on',admin);
+  const pn=admin?people.filter(isPend).length:0;
+  $('count').textContent=`(মুঠ ${bn(people.length-pn)} জন${pn?`, অপেক্ষাত ${bn(pn)} জন`:''})`;
+  renderStats();renderRelOptions();renderForm();renderPending();renderSettings();
+  $('listBox').innerHTML=people.length?listHtml(null):'<p class="hint">এতিয়াও কোনো সদস্য নাই। প্ৰথম সদস্য যোগ কৰক।</p>';
+  renderLineage();
+  if(curView==='tree')renderTree(false);
+  if(curView==='view')renderPage();
+  if(curView==='tools')renderTools();
+}
+
+/* ---------- চাৰ্চ ---------- */
+function selectPerson(id,scroll){
+  selected=id;ancestors(id).forEach(a=>expanded.add(a.id));expanded.add(id);
+  $('qres').classList.add('hidden');
+  if(curView!=='home')show('home');else renderAll();
+  if(scroll)$('lineageBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('q').addEventListener('input',()=>{
+  const t=$('q').value.trim().toLowerCase(),box=$('qres');
+  if(!t){box.classList.add('hidden');return}
+  const m=people.filter(p=>(p.name+' '+(p.spouse||'')+' '+(p.note||'')+' '+(p.place||'')+' '+(p.mobile||'')).toLowerCase().includes(t)).slice(0,12);
+  box.classList.remove('hidden');
+  box.innerHTML=m.length?m.map(p=>{const pp=p.parent&&byId(p.parent);
+    return`<div data-id="${esc(p.id)}">👤 ${esc(p.name)}${p.spouse?' 💖 '+esc(p.spouse):''}${isPend(p)?' ⏳':''}<small>প্ৰজন্ম ${bn(genOf(p.id))}${pp?' • পিতৃ/মাতৃ: '+esc(pp.name):' • মূল সদস্য'}${p.place?' • '+esc(p.place):''}${p.mobile?' • '+esc(p.mobile):''}</small></div>`}).join(''):'<div style="cursor:default">কোনো ফলাফল পোৱা নগ\'ল</div>';
+});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('qres').querySelector('[data-id]');if(f)selectPerson(f.dataset.id,true)}});
+$('qres').addEventListener('click',e=>{const d=e.target.closest('[data-id]');if(d)selectPerson(d.dataset.id,true)});
+$('chain').addEventListener('click',e=>{const c=e.target.closest('.chip[data-id]');if(c)selectPerson(c.dataset.id,false)});
+$('recent').addEventListener('click',e=>{const d=e.target.closest('[data-id]');if(d)selectPerson(d.dataset.id,true)});
+$('btnClearSel').onclick=()=>{selected=null;$('q').value='';renderAll()};
+$('btnToA4').onclick=()=>{pageMode='lineage';show('view')};
+$('btnLinkSel').onclick=()=>selected&&copyText(pageUrl(selected));
+
+/* ---------- সম্পৰ্ক নিৰ্ণয় ---------- */
+function relTerm(da,db){
+  if(da===0){
+    if(db===1)return'সন্তান';
+    if(db===2)return'নাতি/নাতিনী';
+    if(db===3)return'প্ৰপৌত্ৰ/প্ৰপৌত্ৰী';
+    return`${bn(db)} প্ৰজন্ম তলৰ বংশধৰ`;
+  }
+  if(db===0){
+    if(da===1)return'দেউতা/মা';
+    if(da===2)return'ককাদেউতা-আইতা/নানা-নানী';
+    if(da===3)return'প্ৰপিতামহ/প্ৰপিতামহী';
+    return`${bn(da)} প্ৰজন্ম ওপৰৰ পূৰ্বপুৰুষ`;
+  }
+  if(da===1&&db===1)return'ভাতৃ/ভগ্নী';
+  if(da===1&&db===2)return'ভতিজা-ভতিজী/ভাগিন-ভাগিনী';
+  if(da===2&&db===1)return'খুড়া-মামা / পেহী-মাহী';
+  if(da===db&&da===2)return'খুৰতুতো/মামাতো/পেহীতো/মাহীতো ভাতৃ-ভগ্নী (কাজিন)';
+  if(da===db)return`${bn(da-1)}ম স্তৰৰ কাজিন (দূৰ সম্পৰ্কৰ ভাতৃ-ভগ্নী)`;
+  const d=db-da;
+  return`দূৰ সম্পৰ্কৰ আত্মীয় (${bn(Math.abs(d))} প্ৰজন্ম ${d>0?'তলৰ':'ওপৰৰ'} স্তৰ)`;
+}
+function showRelation(){
+  const A=relMap[$('relA').value.trim()],B=relMap[$('relB').value.trim()],out=$('relOut');
+  out.classList.remove('hidden');
+  if(!A||!B){out.innerHTML='দুয়োজনকে তালিকাৰ পৰা বাছক।';return}
+  const a=byId(A),b=byId(B);
+  if(A===B){out.innerHTML='দুটা একে ব্যক্তি 🙂';return}
+  const ca=chainIds(A),cb=chainIds(B),sb=new Set(cb);
+  const ai=ca.findIndex(x=>sb.has(x));
+  if(ai<0){out.innerHTML='এই দুজনৰ কোনো সাধাৰণ পূৰ্বপুৰুষ নাই (বংশৰ বেলেগ শাখা)।';return}
+  const lca=ca[ai],bi=cb.indexOf(lca);
+  const term=relTerm(ai,bi);
+  const path=[...ca.slice(0,ai+1).map(id=>byId(id).name),...cb.slice(0,bi).reverse().map(id=>byId(id).name)];
+  out.innerHTML=`<div class="big">${esc(b.name)} হ'ল ${esc(a.name)}-ৰ ${esc(term)}</div>
+   সাধাৰণ পূৰ্বপুৰুষ: <b>${esc(byId(lca).name)}</b><br>${esc(a.name)}-ৰ পৰা ${bn(ai)} খোজ ওপৰত • ${esc(b.name)}-ৰ পৰা ${bn(bi)} খোজ ওপৰত<br>
+   <small style="color:var(--muted)">পথ: ${path.map(esc).join(' → ')}</small>`;
+}
+$('btnRel').onclick=showRelation;
+['fBorn','fDied','fSpouseBorn','fSpouseDied'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',updateDatePreviews)});
+$('fBorn').addEventListener('change',updateDatePreviews);
+$('fDied').addEventListener('change',updateDatePreviews);
+
+/* ---------- সদস্য-কাম ---------- */
+function clearFormFields(){
+  ['fName','fSpouse','fNote','fBorn','fDied','fSpouseBorn','fSpouseDied','fMobile','fPlace'].forEach(k=>$(k).value='');
+  resetPhoto();resetSpousePhoto();updateDatePreviews();
+}
+function startAddChild(id){
+  const p=byId(id);if(!p)return;
+  show('members');editingId=null;insertId=null;renderForm();
+  if([...$('fParent').options].some(o=>o.value===id))$('fParent').value=id;
+  clearFormFields();
+  $('form').scrollIntoView({behavior:'smooth',block:'center'});$('fName').focus();
+  toast(`"${p.name}"-ৰ সন্তান যোগ কৰক`);
+}
+function startEdit(id){
+  const p=byId(id);if(!p)return;
+  show('members');editingId=id;insertId=null;renderForm();$('fParent').value=p.parent||'';
+  $('fName').value=p.name;$('fSpouse').value=p.spouse||'';$('fNote').value=p.note||'';
+  $('fBorn').value=toIsoDate(p.born);$('fDied').value=toIsoDate(p.died);updateDatePreviews();$('fMobile').value=p.mobile||'';$('fPlace').value=p.place||'';
+  formPhoto=undefined;$('fPhoto').value='';setPhotoPrev(p.photo||'');
+  formSpousePhoto=undefined;$('fSpousePhoto').value='';setSpousePhotoPrev(spPhotoOf(p));
+  $('form').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function startAddSibling(id){
+  const p=byId(id);if(!p)return;
+  if(!p.parent&&!admin){toast('মূল সদস্যৰ ভাতৃ/ভগ্নী কেৱল এডমিনেহে যোগ কৰিব পাৰে');return}
+  show('members');editingId=null;insertId=null;renderForm();
+  $('fParent').value=p.parent||'';
+  clearFormFields();
+  $('form').scrollIntoView({behavior:'smooth',block:'center'});$('fName').focus();
+  toast(`"${p.name}"-ৰ ভাতৃ/ভগ্নী যোগ কৰক`);
+}
+function startInsertAbove(id){
+  const p=byId(id);if(!p)return;
+  show('members');editingId=null;insertId=id;renderForm();
+  clearFormFields();
+  $('form').scrollIntoView({behavior:'smooth',block:'center'});$('fName').focus();
+}
+function openMove(id){
+  const p=byId(id);if(!p)return;
+  moveId=id;const ex=descIds(id);
+  const opts=['<option value="">— মূল সদস্য (কাৰো সন্তান নহয়) —</option>'];
+  people.filter(x=>!ex.has(x.id)).forEach(x=>opts.push(`<option value="${esc(x.id)}">${esc(parentLabel(x))}</option>`));
+  $('mvSel').innerHTML=opts.join('');$('mvSel').value=p.parent||'';
+  $('mvT').innerHTML=`🔀 <b>${esc(p.name)}</b>-ক সৰাওক`;
+  mvOpenedAt=Date.now();$('mvov').classList.remove('hidden');
+}
+function askDelete(id){
+  const p=byId(id);if(!p)return;
+  const n=descIds(id).size-1;
+  if(confirm(n?`"${p.name}" আৰু তেখেতৰ ${bn(n)} জন বংশধৰক মচি পেলাব নেকি?`:`"${p.name}"-ক মচি পেলাব নেকি?`))
+    act({action:'delete',id,password:pw},'মচি পেলোৱা হ\'ল');
+}
+const doApprove=id=>act({action:'approve',id,password:pw},'অনুমোদিত হ\'ল ✔');
+
+$('listBox').addEventListener('click',e=>{
+  const row=e.target.closest('.row');if(!row)return;
+  const id=row.dataset.id,a=(e.target.closest('[data-act]')||{}).dataset;if(!a)return;
+  if(a.act==='toggle'){if(kids(id).length){expanded.has(id)?expanded.delete(id):expanded.add(id);renderAll()}}
+  else if(a.act==='lineage')selectPerson(id,true);
+  else if(a.act==='addchild')startAddChild(id);
+  else if(a.act==='edit'&&admin)startEdit(id);
+  else if(a.act==='del'&&admin)askDelete(id);
+  else if(a.act==='approve'&&admin)doApprove(id);
+});
+$('pendList').addEventListener('click',e=>{
+  const it=e.target.closest('.pitem'),a=(e.target.closest('[data-act]')||{}).dataset;if(!it||!a||!admin)return;
+  if(a.act==='approve')doApprove(it.dataset.id);
+  else if(a.act==='reject'){const p=byId(it.dataset.id);if(p&&confirm(`"${p.name}"-ক বাতিল কৰি মচি পেলাব নেকি?`))act({action:'delete',id:p.id,password:pw},'বাতিল কৰা হ\'ল')}
+});
+$('btnApproveAll').onclick=()=>{if(admin&&confirm('অপেক্ষাত থকা সকলো নাম অনুমোদন কৰিব নেকি?'))act({action:'approveAll',password:pw},'সকলো অনুমোদিত হ\'ল ✔')};
+$('btnExpand').onclick=()=>{people.forEach(p=>expanded.add(p.id));renderAll()};
+$('btnCollapse').onclick=()=>{expanded.clear();renderAll()};
+$('btnReload').onclick=async()=>{try{people=await fetchPeople();renderAll();toast('ৰিফ্ৰেছ হ\'ল')}catch(e){toast('ল\'ড কৰিব নোৱাৰি')}};
+
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const f={name:$('fName').value.trim(),spouse:$('fSpouse').value.trim(),note:$('fNote').value.trim(),born:dateCl($('fBorn').value),died:dateCl($('fDied').value),spouseBorn:$('fSpouseBorn')?dateCl($('fSpouseBorn').value):'',spouseDied:$('fSpouseDied')?dateCl($('fSpouseDied').value):'',mobile:mobCl($('fMobile').value),place:$('fPlace').value.trim(),parent:$('fParent').value||null};
+  if(!f.name){toast('নাম দিয়ক');return}
+  const by=extractYear(f.born),dy=extractYear(f.died);
+  if(by&&dy&&dy<by){toast('মৃত্যু তাৰিখ জন্ম তাৰিখৰ আগৰ হ\'ব নোৱাৰে');return}
+  if(insertId){
+    if(!admin){toast('এইটো কেৱল এডমিনৰ বাবে');return}
+    const tid=insertId;
+    if(await act({action:'insertAbove',id:tid,...f,photo:formPhoto||'',spousePhoto:formSpousePhoto||'',password:pw},'যোগ হ\'ল ✔ — প্ৰজন্ম নম্বৰ স্বয়ংক্ৰিয়ভাৱে ঠিক হ\'ল')){
+      insertId=null;ancestors(tid).forEach(a=>expanded.add(a.id));
+      clearFormFields();renderAll();
+    }
+    return;
+  }
+  if(!f.parent&&!admin&&people.length){toast('কাৰ সন্তান তাক বাছক');return}
+  if(editingId){
+    if(await act({action:'update',id:editingId,...f,photo:formPhoto,spousePhoto:formSpousePhoto,spouse_photo:formSpousePhoto,spousephoto:formSpousePhoto,password:pw},'সংৰক্ষিত হ\'ল')){editingId=null;$('form').reset();clearFormFields();renderAll()}
+  }else{
+    const par=f.parent;
+    const msg=admin||settings.approval===false?'যোগ হ\'ল ✔':'ধন্যবাদ! এডমিনৰ অনুমোদনৰ পিছত নামটো সকলোৱে দেখিব ✔';
+    if(await act({action:'add',...f,photo:formPhoto||'',spousePhoto:formSpousePhoto||'',spouse_photo:formSpousePhoto||'',spousephoto:formSpousePhoto||'',hp:$('fHp').value,password:admin?pw:''},msg)){if(par)expanded.add(par);clearFormFields();renderAll()}
+  }
+};
+$('fCancel').onclick=()=>{editingId=null;insertId=null;$('form').reset();clearFormFields();renderAll()};
+
+/* ---------- ফটো (ঐচ্ছিক): সৰু কৰি ১২৮×১২৮ JPEG ---------- */
+function setPhotoPrev(src){$('phPrev').innerHTML=src?`<img src="${esc(src)}" alt="">`:'👤';$('phDel').classList.toggle('hidden',!src)}
+function resetPhoto(){formPhoto=undefined;$('fPhoto').value='';setPhotoPrev('')}
+function setSpousePhotoPrev(src){$('spPhPrev').innerHTML=src?`<img src="${esc(src)}" alt="">`:'👤';$('spPhDel').classList.toggle('hidden',!src)}
+function resetSpousePhoto(){formSpousePhoto=undefined;$('fSpousePhoto').value='';setSpousePhotoPrev('')}
+function compressPhoto(file){
+  return new Promise((res,rej)=>{
+    if(!/^image\//.test(file.type||'')){rej(new Error('কেৱল ফটো (JPG/PNG) দিয়ক'));return}
+    if(file.size>20*1024*1024){rej(new Error('ফটোখন বৰ ডাঙৰ (২০ MB-তকৈ বেছি)'));return}
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      try{
+        const S=88,c=document.createElement('canvas');c.width=c.height=S;
+        const x=c.getContext('2d'),m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
+        x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(img,sx,sy,m,m,0,0,S,S);
+        let q=.72,d=c.toDataURL('image/jpeg',q);
+        while(d.length>24000&&q>.35){q-=.08;d=c.toDataURL('image/jpeg',q)}
+        URL.revokeObjectURL(url);
+        d.length>115000?rej(new Error('ফটোখন বৰ ডাঙৰ — সৰু ফটো বাছক')):res(d);
+      }catch(e){rej(new Error('ফটো পঢ়িব নোৱাৰি'))}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('এই ফটো পঢ়িব নোৱাৰি — JPG বা PNG দিয়ক'))};
+    img.src=url;
+  });
+}
+$('fPhoto').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{formPhoto=await compressPhoto(f);setPhotoPrev(formPhoto)}catch(err){toast(err.message||'ফটো পঢ়িব নোৱাৰি');e.target.value=''}
+};
+$('phDel').onclick=()=>{formPhoto='';$('fPhoto').value='';setPhotoPrev('')};
+$('fSpousePhoto').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{formSpousePhoto=await compressPhoto(f);setSpousePhotoPrev(formSpousePhoto)}catch(err){toast(err.message||'ফটো পঢ়িব নোৱাৰি');e.target.value=''}
+};
+$('spPhDel').onclick=()=>{formSpousePhoto='';$('fSpousePhoto').value='';setSpousePhotoPrev('')};
+
+/* ---------- এডমিন ছেটিংছ ---------- */
+function renderSettings(){
+  const on=settings.approval!==false;
+  $('setPanel').classList.toggle('hidden',!(admin&&!STATIC));
+  $('apSw').classList.toggle('on',on);$('apSw').setAttribute('aria-checked',on?'true':'false');
+  $('apState').textContent=on?'চালু':'বন্ধ';
+  $('apDesc').textContent=on?'নতুন নাম আপোনাৰ অনুমোদনৰ পিছত সকলোৱে দেখিব।':'নতুন নাম (ফটোসহ) লগে লগে সকলোৱে দেখিব — অনুমোদন নালাগে।';
+}
+$('apSw').onclick=()=>{
+  if(!admin)return;
+  const turnOff=settings.approval!==false;
+  if(turnOff&&!confirm('অনুমোদন বন্ধ কৰিলে ৰাইজে যোগ কৰা নাম আৰু ফটো লগে লগে প্ৰকাশিত হ\'ব। বন্ধ কৰিব নেকি?'))return;
+  act({action:'setSetting',key:'approval',value:!turnOff,password:pw},turnOff?'অনুমোদন বন্ধ হ\'ল — নতুন নাম পোনপটীয়াকৈ প্ৰকাশিত হ\'ব':'অনুমোদন চালু হ\'ল ✔');
+};
+
+/* ---------- এডমিন ---------- */
+async function loginFlow(){
+  if(STATIC){toast('কেৱল চোৱাৰ কপিত এডমিন সুবিধা নাই');return false}
+  const p=prompt('এডমিন পাছৱৰ্ড দিয়ক:');if(!p)return false;
+  $('busy').classList.add('on');
+  try{
+    const r=await send({action:'login',password:p});
+    if(r.ok){admin=true;pw=p;sessionStorage.setItem('ftpw',p);try{people=await fetchPeople()}catch(e){}renderAll();toast('এডমিন হিচাপে প্ৰৱেশ কৰিলে');return true}
+    toast(r.error||'পাছৱৰ্ড ভুল');
+  }catch(e){toast('সংযোগ কৰিব নোৱাৰি')}
+  finally{$('busy').classList.remove('on')}
+  return false;
+}
+$('adminBtn').onclick=()=>{
+  if(admin){
+    admin=false;pw='';sessionStorage.removeItem('ftpw');editingId=null;insertId=null;
+    people=people.filter(p=>!isPend(p));if(selected&&!byId(selected))selected=null;
+    renderAll();toast('লগআউট হ\'ল');return;
+  }
+  loginFlow();
+};
+
+/* ---------- ব্যক্তিৰ বিৱৰণ আৰু মেনু ---------- */
+function openSheet(id){
+  const p=byId(id);if(!p)return;
+  sheetId=id;sheetOpenedAt=Date.now();
+  const pp=p.parent&&byId(p.parent),kc=kids(id).length,dc=descIds(id).size-1,al=ageTxt(p),mh=mobHref(p.mobile);
+  const av=photoPairHtml(p)||`<div class="phbox">👤</div>`;
+  $('ctxt').innerHTML=`${av}<div><b>${esc(p.name)}</b><small>প্ৰজন্ম ${bn(genOf(id))}${isPend(p)?' • ⏳ অনুমোদনৰ অপেক্ষাত':''}</small></div>`;
+  $('pinfo').innerHTML=[
+    p.spouse?`💖 স্বামী/স্ত্ৰী: <b>${esc(p.spouse)}</b>${(p.spouseBorn||p.spouseDied)?' • '+fmtDate(p.spouseBorn)+(p.spouseDied?' – '+fmtDate(p.spouseDied):''):''}`:'',
+    yrs(p)?`📅 ${yrs(p)}${al?' ('+al+')':''}`:'',
+    p.mobile?`📞 মোবাইল: <a href="${esc(mh)}">${esc(p.mobile)}</a>`:'',
+    p.place?`📍 ${esc(p.place)}`:'',
+    p.note?`📝 ${esc(p.note)}`:'',
+    pp?`👪 পিতৃ/মাতৃ: <b>${esc(pp.name)}</b>`:'👑 মূল সদস্য',
+    `👶 সন্তান ${bn(kc)} জন • মুঠ বংশধৰ ${bn(dc)} জন • প্ৰজন্ম ${bn(genOf(id))}`
+  ].filter(Boolean).join('<br>');
+  $('cEdit').textContent=admin?'✏️ এডিট':'🔒 এডিট (কেৱল এডমিন)';
+  $('cDel').textContent=admin?'🗑️ ডিলিট':'🔒 ডিলিট (কেৱল এডমিন)';
+  $('cEdit').classList.toggle('lock',!admin);$('cDel').classList.toggle('lock',!admin);
+  $('cUp').textContent=admin?'⬆️ ওপৰত বাদ পৰা পিতৃ/মাতৃ যোগ':'🔒 ওপৰত বাদ পৰা পিতৃ/মাতৃ যোগ (কেৱল এডমিন)';
+  $('cMove').textContent=admin?'🔀 আন পিতৃ/মাতৃৰ অধীনত সৰাওক':'🔒 সৰাওক (কেৱল এডমিন)';
+  $('cUp').classList.toggle('lock',!admin);$('cMove').classList.toggle('lock',!admin);
+  ['cUp','cMove','cSib'].forEach(k=>$(k).classList.toggle('hidden',STATIC));
+  $('cEdit').classList.toggle('hidden',STATIC);$('cDel').classList.toggle('hidden',STATIC);
+  document.querySelector('#ctx [data-c=add]').classList.toggle('hidden',STATIC);
+  $('cApprove').classList.toggle('hidden',!(admin&&isPend(p)));
+  $('ctxov').classList.remove('hidden');
+}
+function closeSheet(){$('ctxov').classList.add('hidden')}
+$('ctxov').addEventListener('click',async e=>{
+  if(e.target===$('ctxov')){if(Date.now()-sheetOpenedAt>400)closeSheet();return}
+  const b=e.target.closest('button[data-c]');if(!b)return;
+  const c=b.dataset.c,id=sheetId;closeSheet();
+  if(c==='close')return;
+  if((c==='edit'||c==='del'||c==='up'||c==='move')&&!admin){
+    toast('এইটো কেৱল এডমিনৰ বাবে — পাছৱৰ্ড দিয়ক');
+    if(!(await loginFlow()))return;
+  }
+  if(!byId(id))return;
+  if(c==='add')startAddChild(id);
+  else if(c==='sib')startAddSibling(id);
+  else if(c==='up')startInsertAbove(id);
+  else if(c==='move')openMove(id);
+  else if(c==='edit')startEdit(id);
+  else if(c==='del')askDelete(id);
+  else if(c==='approve')doApprove(id);
+  else if(c==='lineage')selectPerson(id,true);
+  else if(c==='link')copyText(pageUrl(id));
+  else if(c==='rel'){
+    const lb=Object.keys(relMap).find(k=>relMap[k]===id);
+    show('home');$('relA').value=lb||'';$('relB').focus();
+    $('relA').scrollIntoView({behavior:'smooth',block:'center'});toast('এতিয়া দ্বিতীয় ব্যক্তি (B) বাছক');
+  }
+});
+let mvOpenedAt=0;
+$('mvov').addEventListener('click',e=>{
+  if(e.target===$('mvov')){if(Date.now()-mvOpenedAt>400)$('mvov').classList.add('hidden');return}
+  const b=e.target.closest('button[data-m]');if(!b)return;
+  $('mvov').classList.add('hidden');
+  if(b.dataset.m!=='ok')return;
+  const id=moveId,np=$('mvSel').value||null,p=byId(id);
+  if(!p)return;
+  if((p.parent||null)===np){toast('আগৰ ঠাইতে আছে');return}
+  act({action:'move',id,parent:np,password:pw},'সৰোৱা হ\'ল ✔').then(ok=>{if(ok){ancestors(id).forEach(a=>expanded.add(a.id));renderAll()}});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('mvov').classList.add('hidden')}});
+
+/* লং-প্ৰেছ / ৰাইট-ক্লিক / টেপ */
+let lpT=null,lpX=0,lpY=0,lpFired=false;
+const lpSel='.row[data-id], .node[data-id]';
+const lpOk=el=>el&&!el.closest('#pageView');
+document.addEventListener('pointerdown',e=>{
+  lpFired=false;clearTimeout(lpT);lpT=null;if(!e.target.closest('#tvbox'))tv.moved=false;
+  if(e.button>0||e.target.closest('button')||e.target.closest('a'))return;
+  const el=e.target.closest(lpSel);if(!lpOk(el))return;
+  lpX=e.clientX;lpY=e.clientY;
+  lpT=setTimeout(()=>{lpT=null;lpFired=true;try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}openSheet(el.dataset.id)},550);
+});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(lpT);lpT=null}));
+document.addEventListener('pointermove',e=>{if(lpT&&(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10)){clearTimeout(lpT);lpT=null}});
+document.addEventListener('scroll',()=>{clearTimeout(lpT);lpT=null},true);
+document.addEventListener('contextmenu',e=>{
+  const el=e.target.closest(lpSel);if(!lpOk(el))return;
+  e.preventDefault();clearTimeout(lpT);lpT=null;
+  if(!lpFired){lpFired=true;openSheet(el.dataset.id)}
+});
+document.addEventListener('click',e=>{if(lpFired){e.stopImmediatePropagation();e.preventDefault();lpFired=false}},true);
+document.addEventListener('click',e=>{
+  const n=e.target.closest('.node[data-id]');if(!lpOk(n))return;
+  if(tv.moved){tv.moved=false;return}
+  openSheet(n.dataset.id);
+});
+
+/* ---------- ইণ্টাৰএক্টিভ ট্ৰি ---------- */
+const tv={x:0,y:0,k:1,pts:new Map(),moved:false,px:0,py:0,sx:0,sy:0,d0:0,k0:1,fitted:false};
+function tvApply(){$('tvInner').style.transform=`translate(${tv.x}px,${tv.y}px) scale(${tv.k})`}
+function tvFit(){
+  const b=$('tvbox'),i=$('tvInner');i.style.transform='none';
+  const w=i.offsetWidth||1,h=i.offsetHeight||1;
+  tv.k=Math.min(1,(b.clientWidth-24)/w,(b.clientHeight-24)/h);
+  tv.x=(b.clientWidth-w*tv.k)/2;tv.y=12;tv.fitted=true;tvApply();
+}
+function tvZoom(f,cx,cy){
+  const r=$('tvbox').getBoundingClientRect();
+  cx=cx==null?r.width/2:cx-r.left;cy=cy==null?r.height/2:cy-r.top;
+  const nk=Math.max(.12,Math.min(2.5,tv.k*f));
+  tv.x=cx-(cx-tv.x)*(nk/tv.k);tv.y=cy-(cy-tv.y)*(nk/tv.k);tv.k=nk;tvApply();
+}
+function renderTree(fit){
+  $('tvInner').innerHTML=people.length?fullHtml():'<p class="hint" style="padding:20px">কোনো সদস্য নাই</p>';
+  if(fit||!tv.fitted)requestAnimationFrame(tvFit);else tvApply();
+}
+(function(){
+  const box=$('tvbox'),dist=()=>{const a=[...tv.pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+  box.addEventListener('pointerdown',e=>{
+    tv.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(tv.pts.size===1){tv.moved=false;tv.sx=e.clientX;tv.sy=e.clientY;tv.px=tv.x;tv.py=tv.y}
+    if(tv.pts.size===2){tv.d0=dist();tv.k0=tv.k}
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!tv.pts.has(e.pointerId))return;
+    tv.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(tv.pts.size===2){
+      const a=[...tv.pts.values()];tv.moved=true;
+      tvZoom(tv.d0?(dist()/tv.d0*tv.k0)/tv.k:1,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2);
+    }else if(tv.pts.size===1){
+      const dx=e.clientX-tv.sx,dy=e.clientY-tv.sy;
+      if(Math.abs(dx)>6||Math.abs(dy)>6)tv.moved=true;
+      if(tv.moved){tv.x=tv.px+dx;tv.y=tv.py+dy;tvApply()}
+    }
+  });
+  ['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,e=>{tv.pts.delete(e.pointerId);if(tv.pts.size===1){const p=[...tv.pts.values()][0];tv.sx=p.x;tv.sy=p.y;tv.px=tv.x;tv.py=tv.y}}));
+  box.addEventListener('wheel',e=>{e.preventDefault();tvZoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
+  $('tvIn').onclick=()=>tvZoom(1.25);$('tvOut').onclick=()=>tvZoom(1/1.25);$('tvFit').onclick=tvFit;
+})();
+
+/* ---------- টেব ---------- */
+const VIEWS={home:'homeView',members:'membersView',tree:'treeView',view:'pageView',tools:'toolsView'};
+function show(v){
+  curView=v;
+  Object.keys(VIEWS).forEach(k=>$(VIEWS[k]).classList.toggle('hidden',k!==v));
+  [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='tree'){renderTree(true)}
+  else if(v==='view')renderPage();
+  else if(v==='tools')renderTools();
+  else renderAll();
+  window.scrollTo(0,0);
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v)};
+
+/* ---------- A4 ---------- */
+function renderPage(){
+  const page=$('page'),tw=$('pTree');
+  let url='';
+  hidePending=true;
+  try{
+    const selOk=selected&&byId(selected)&&!isPend(byId(selected));
+    if(pageMode==='lineage'&&!selOk)pageMode='full';
+    const lin=pageMode==='lineage',p=lin&&byId(selected);
+    page.className='page '+orient;
+    $('pTitle').textContent=lin?`${p.name} — বংশধাৰা`:TITLE;
+    const anc=lin?ancestors(p.id):[];
+    $('pSub').textContent=lin?(anc.length?anc.map(a=>a.name).join(' → ')+' → '+p.name:'মূল পূৰ্বপুৰুষ'):'মোখলেছুৰ ৰহমান (বাবু) ৰ দ্বাৰা নিৰ্মিত';
+    const total=lin?[...descIds(p.id)].filter(i=>vis(byId(i))).length+anc.length:people.filter(vis).length;
+    url=/^https?:/.test(location.protocol)?pageUrl(lin?p.id:null):'';
+    $('pFoot').innerHTML=`সদস্য সংখ্যা: ${bn(total)} • তৈয়াৰৰ তাৰিখ: ${new Date().toLocaleDateString('as-IN')}${url?'<br>অনলাইনত চাওক: '+esc(url):''}`;
+    $('btnOrient').textContent=orient==='p'?'🔄 Landscape':'🔄 Portrait';
+    $('btnMode').textContent=lin?'সম্পূৰ্ণ ট্ৰি চাওক':'নিৰ্বাচিত বংশধাৰা চাওক';
+    $('btnMode').disabled=!lin&&!selOk;
+    $('modeHint').textContent=lin?'সন্ধান কৰা সদস্যৰ পূৰ্বপুৰুষ (ওপৰত) আৰু বংশধৰ (তলত) কাঁড়চিন্হসহ দেখুওৱা হৈছে।':'সকলো অনুমোদিত সদস্য দেখুওৱা হৈছে। সদস্য বেছি হ\'লে আখৰ সৰু হ\'ব — তেতিয়া Landscape বা বংশধাৰা ভিউ ব্যৱহাৰ কৰক।';
+    tw.style.transform='none';
+    tw.innerHTML=people.filter(vis).length?(lin?lineageHtml(p.id):fullHtml()):'<p style="text-align:center;color:#999">কোনো সদস্য নাই</p>';
+  }finally{hidePending=false}
+  const qr=$('pQr');qr.innerHTML='';
+  if(url&&window.QRCode){try{new QRCode(qr,{text:url,width:128,height:128,correctLevel:QRCode.CorrectLevel.M})}catch(e){}}
+  requestAnimationFrame(()=>{
+    const body=$('pBody'),w=tw.offsetWidth||1,h=tw.offsetHeight||1;
+    const s=Math.min(1.4,body.clientWidth/w,body.clientHeight/h);
+    tw.style.transform=`translateX(-50%) scale(${s})`;scaleStage();
+  });
+}
+function scaleStage(){
+  const page=$('page'),st=$('stage'),pw2=orient==='p'?794:1123,ph=orient==='p'?1123:794;
+  const s=Math.min(1,st.parentElement.clientWidth/pw2);
+  page.style.transform=`scale(${s})`;st.style.width=(pw2*s)+'px';st.style.height=(ph*s)+'px';
+}
+window.addEventListener('resize',()=>{if(curView==='view')scaleStage()});
+$('btnOrient').onclick=()=>{orient=orient==='p'?'l':'p';renderPage()};
+$('btnMode').onclick=()=>{pageMode=pageMode==='lineage'?'full':'lineage';renderPage()};
+$('btnPrint').onclick=()=>window.print();
+
+/* ---------- PDF / PNG ---------- */
+async function pageCanvas(){
+  if(!window.html2canvas)throw new Error('লাইব্ৰেৰী ল\'ড হোৱা নাই — ইণ্টাৰনেট চাওক, অথবা "প্ৰিণ্ট" ব্যৱহাৰ কৰক।');
+  const holder=document.createElement('div');holder.style.cssText='position:fixed;left:-20000px;top:0';
+  const clone=$('page').cloneNode(true);clone.removeAttribute('id');clone.style.transform='none';clone.style.position='relative';clone.style.boxShadow='none';
+  holder.appendChild(clone);document.body.appendChild(holder);
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    return await html2canvas(clone,{scale:2,backgroundColor:'#ffffff'});
+  }finally{holder.remove()}
+}
+async function makePdf(){
+  if(!window.jspdf)throw new Error('PDF লাইব্ৰেৰী ল\'ড হোৱা নাই — ইণ্টাৰনেট চাওক, অথবা "প্ৰিণ্ট"-ৰ পৰা PDF ছেভ কৰক।');
+  const c=await pageCanvas(),land=orient==='l',pdf=new jspdf.jsPDF({orientation:land?'landscape':'portrait',unit:'mm',format:'a4'});
+  pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',0,0,land?297:210,land?210:297);
+  return pdf.output('blob');
+}
+const fname=ext=>(($('pTitle').textContent||'family-tree').replace(/[\\/:*?"<>|]/g,'').trim()||'family-tree')+'.'+ext;
+$('btnPdf').onclick=async()=>{toast('PDF তৈয়াৰ হৈ আছে…');try{download(fname('pdf'),await makePdf());toast('PDF ডাউনলোড হ\'ল')}catch(e){toast(e.message||'PDF তৈয়াৰ কৰিব নোৱাৰি')}};
+$('btnPng').onclick=async()=>{toast('ছবি তৈয়াৰ হৈ আছে…');try{const c=await pageCanvas();c.toBlob(b=>{download(fname('png'),b);toast('ছবি ডাউনলোড হ\'ল')})}catch(e){toast(e.message||'ছবি তৈয়াৰ কৰিব নোৱাৰি')}};
+$('btnShare').onclick=async()=>{
+  toast('PDF তৈয়াৰ হৈ আছে…');
+  try{const b=await makePdf(),f=new File([b],fname('pdf'),{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:$('pTitle').textContent});
+    else{download(fname('pdf'),b);toast('এই ডিভাইচত পোনপটীয়া শ্বেয়াৰ নাই; PDF ডাউনলোড হ\'ল, সেইটো শ্বেয়াৰ কৰক')}
+  }catch(e){if(e&&e.name!=='AbortError')toast(e.message||'শ্বেয়াৰ কৰিব নোৱাৰি')}
+};
+
+/* ---------- টুলছ: শ্বেয়াৰ, QR, এক্সপৰ্ট ---------- */
+function renderTools(){
+  const url=pageUrl(null),web=/^https?:/.test(location.protocol);
+  $('shareUrl').value=url;
+  const qr=$('qrBox');qr.innerHTML='';
+  qr.classList.toggle('hidden',!web||!window.QRCode);
+  if(web&&window.QRCode){try{new QRCode(qr,{text:url,width:180,height:180,correctLevel:QRCode.CorrectLevel.M})}catch(e){}}
+  $('fileWarn').textContent=web?'':'⚠️ এতিয়া ফাইলটো কম্পিউটাৰ/ফোনৰ ভিতৰৰ পৰা খোলা হৈছে (file://)। আনৰ সৈতে শ্বেয়াৰ আৰু QR কাম কৰিবলৈ ফাইলটো আগতে ইণ্টাৰনেটত (GitHub Pages / Netlify) আপলোড কৰক।';
+}
+$('btnCopyLink').onclick=()=>copyText($('shareUrl').value);
+$('btnWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(TITLE+' — '+$('shareUrl').value),'_blank');
+$('btnNative').onclick=()=>{if(navigator.share)navigator.share({title:TITLE,url:$('shareUrl').value}).catch(()=>{});else copyText($('shareUrl').value)};
+
+function ordered(L){const out=[];const rec=(id,d)=>{kids(id).forEach(k=>{out.push([k,d]);rec(k.id,d+1)})};withHidden(()=>rec(null,1));return out}
+function exportCSV(){
+  const q=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const rows=[['প্ৰজন্ম','নাম','স্বামী/স্ত্ৰী','সম্পৰ্ক/বিৱৰণ','জন্ম তাৰিখ','মৃত্যু তাৰিখ','মোবাইল','ঠিকনা/পেছা','পিতৃ/মাতৃৰ নাম']];
+  ordered(approved()).forEach(([p,g])=>{const pp=p.parent&&byId(p.parent);rows.push([g,p.name,p.spouse,p.note,p.born,p.died,p.mobile||'',p.place,pp?pp.name:''])});
+  download('family-tree.csv',new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+}
+function exportJSON(){download('family-tree.json',new Blob([JSON.stringify({title:TITLE,exported:new Date().toISOString(),people:approved()},null,2)],{type:'application/json'}))}
+function exportGED(){
+  const L=approved(),idx={};L.forEach((p,i)=>idx[p.id]=i+1);
+  const clean=s=>String(s||'').replace(/[\r\n@]+/g,' ').trim();
+  const fams=[];const famOf={};
+  L.forEach(p=>{const ch=L.filter(c=>c.parent===p.id);if(p.spouse||ch.length){const f={n:fams.length+1,p,chil:ch.map(c=>c.id),sp:null};fams.push(f);famOf[p.id]=f}});
+  let next=L.length;fams.forEach(f=>{if(f.p.spouse)f.sp=++next});
+  const famc={};fams.forEach(f=>f.chil.forEach(c=>famc[c]=f.n));
+  const o=['0 HEAD','1 SOUR FamilyTreeApp','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8'];
+  L.forEach(p=>{
+    o.push(`0 @I${idx[p.id]}@ INDI`,`1 NAME ${clean(p.name)} //`);
+    if(p.born)o.push('1 BIRT',`2 DATE ${p.born}`);
+    if(p.died)o.push('1 DEAT',`2 DATE ${p.died}`);
+    if(p.mobile)o.push(`1 PHON ${clean(p.mobile)}`);
+    if(p.place)o.push(`1 NOTE ${clean(p.place)}`);
+    if(p.note)o.push(`1 NOTE ${clean(p.note)}`);
+    if(famc[p.id])o.push(`1 FAMC @F${famc[p.id]}@`);
+    if(famOf[p.id])o.push(`1 FAMS @F${famOf[p.id].n}@`);
+  });
+  fams.forEach(f=>{if(f.sp){o.push(`0 @I${f.sp}@ INDI`,`1 NAME ${clean(f.p.spouse)} //`,`1 FAMS @F${f.n}@`)}});
+  fams.forEach(f=>{
+    o.push(`0 @F${f.n}@ FAM`);
+    const pI=`@I${idx[f.p.id]}@`,sI=f.sp?`@I${f.sp}@`:null;
+    o.push(`1 HUSB ${pI}`);if(sI)o.push(`1 WIFE ${sI}`);
+    f.chil.forEach(c=>o.push(`1 CHIL @I${idx[c]}@`));
+  });
+  o.push('0 TRLR');
+  download('family-tree.ged',new Blob([o.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+}
+function exportSnapshot(){
+  const clone=document.documentElement.cloneNode(true);
+  ['listBox','lineTree','chain','pendList','tvInner','pTree','stats','genBars','recent','qres','relOut','pinfo','ctxt','qrBox','pQr','dl'].forEach(id=>{const el=clone.querySelector('#'+id);if(el)el.innerHTML=''});
+  clone.querySelector('#ctxov').classList.add('hidden');clone.querySelector('#toast').classList.remove('show');
+  clone.querySelector('#snapshot').textContent=JSON.stringify({t:Date.now(),title:TITLE,people:approved()}).replace(/</g,'\\u003c');
+  clone.querySelectorAll('script:not([src]):not([type])').forEach(s=>{s.textContent=s.textContent.replace(/const API_URL\s*=\s*'[^']*';/,"const API_URL = '';")});
+  download('family-tree-offline.html',new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'}));
+  toast('অফলাইন কপি ডাউনলোড হ\'ল ✔');
+}
+$('btnCsv').onclick=exportCSV;$('btnJson').onclick=exportJSON;$('btnGed').onclick=exportGED;$('btnSnap').onclick=exportSnapshot;
+
+/* ---------- থিম ---------- */
+function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('ft_theme',t)}catch(e){}document.querySelector('meta[name=theme-color]').content=t==='dark'?'#1d2427':'#2f6f4f'}
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{setTheme(localStorage.getItem('ft_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){setTheme('light')}
+
+/* ---------- আৰম্ভণি ---------- */
+(async function init(){
+  const saved=sessionStorage.getItem('ftpw');
+  $('busy').classList.add('on');
+  try{
+    people=await fetchPeople();
+    if(saved&&!STATIC&&!offline){const r=await send({action:'login',password:saved});if(r.ok){admin=true;pw=saved;people=await fetchPeople()}else sessionStorage.removeItem('ftpw')}
+    kids(null).forEach(r=>expanded.add(r.id));
+  }catch(e){toast('তথ্য ল\'ড কৰিব নোৱাৰি। API_URL আৰু ইণ্টাৰনেট চাওক।')}
+  $('busy').classList.remove('on');show('home');
+  const m=/[#&]p=([\w-]+)/.exec(location.hash);
+  if(m&&byId(m[1]))selectPerson(m[1],false);
+  setInterval(async()=>{if(document.hidden||editingId||$('fName').value||curView==='tree'&&tv.pts.size||!$('ctxov').classList.contains('hidden'))return;try{people=await fetchPeople();renderAll()}catch(e){}},90000);
+})();
+})();
+</script>
+</body>
+</html>
