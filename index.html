@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6f4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>আমাৰ বংশ তালিকা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'Noto Sans Bengali','Nirmala UI','Kohinoor Bangla','Bangla Sangam MN','Shonar Bangla','Siyam Rupali',Kalpurush,Vrinda,Mukti,'Lohit Bengali','Noto Serif Bengali','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;--bg:#f3f1ea;--card:#fff;--ink:#26251f;--muted:#77736a;--line:#8a8470;--accent:#2f6f4f;--accent2:#c0612b;--blue:#3566a8;--danger:#b3372f;--sel:#e8a317;--soft:#f4f1e6;--input:#fffdf8;--bd:#d6d0c0;--shadow:0 1px 4px rgba(0,0,0,.08)}
+:root[data-theme=dark]{--bg:#12171a;--card:#1d2427;--ink:#e8e6df;--muted:#9aa39e;--line:#6b7a74;--accent:#4fb383;--accent2:#e08a5a;--blue:#6a9be0;--danger:#e0675f;--soft:#283135;--input:#242c2f;--bd:#3a464b;--shadow:0 1px 4px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);-webkit-text-size-adjust:100%;text-size-adjust:100%;text-rendering:optimizeLegibility;background:var(--bg);color:var(--ink);transition:background .2s}
+header{background:linear-gradient(90deg,#14825b 0%,#2467b5 52%,#8a3fa0 100%);color:#fff;padding:10px 14px 8px;position:relative}
+.topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spacer{flex:1}
+.help{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0d6b4b;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap}
+.help:hover{background:#ffe9a8}
+header h1{margin:8px 0 0;font-size:23px;text-align:center;line-height:1.35}
+.credit{text-align:center;font-size:13px;margin:2px 0 4px;opacity:.96;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.adminbtn,.icon{background:rgba(255,255,255,.18);color:#fff;border:0;padding:7px 11px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.adminbtn.on{background:var(--sel);color:#26251f;font-weight:700}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;padding:0 14px;color:#fff;background:linear-gradient(90deg,#14825b 0%,#2467b5 52%,#8a3fa0 100%);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;min-width:max-content;background:transparent;color:rgba(255,255,255,.85);border:0;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;font-weight:700;border-bottom-color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.panel{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.panel h2{margin:0 0 10px;font-size:16px}
+.panel.pend{border:2px solid #f0c24b;background:color-mix(in srgb,#f0c24b 12%,var(--card))}
+.banner{background:#fff3cd;border:1px solid #f0d98a;color:#6b5400;padding:9px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;font:inherit;background:var(--input);color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.b{border:0;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer;color:#fff;background:var(--accent)}
+button.b.alt{background:var(--accent2)}button.b.gray{background:#8a8575}button.b.blue{background:var(--blue)}button.b.red{background:var(--danger)}
+button.b:disabled{opacity:.5;cursor:not-allowed}
+.lg label{margin:4px 0 0}.lg input{font-size:16px;padding:12px}.lg .s2,.lg.step2 .s1{display:none}.lg.step2 .s2{display:block}.lg.step2 button.s2{display:block}
+.ri .bdtag{font-size:12px;font-weight:700;color:#fff;border-radius:10px;padding:1px 9px;background:var(--bc,#16a06a)}.ri .bdtag.today{background:#d6457a}.ri .bdtag.mem{background:#6b7a74}
+.mst{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px}.mst div{background:var(--soft);border-left:5px solid var(--mc,#16a06a);border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.6}.mst div:nth-child(4n+2){--mc:#2f7fd0}.mst div:nth-child(4n+3){--mc:#d9772b}.mst div:nth-child(4n+4){--mc:#9a4fc0}.mst b{display:block;font-size:16px}
+.pfx{display:flex;align-items:stretch}.pfx span{display:flex;align-items:center;padding:0 10px;border-radius:10px 0 0 10px;background:#0f9ba0;color:#fff;font-weight:700;font-size:14px}.pfx input{border-radius:0 10px 10px 0!important}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat .ic{font-size:22px}.stat .nu{font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}.stat .lb{font-size:12px;color:var(--muted)}
+.bars .br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.bars .br span.l{width:78px;color:var(--muted)}
+.bars .br div.f{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--accent2));min-width:4px}
+.recent .ri{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--soft);cursor:pointer}
+.recent .ri:last-child{border:0}.recent small{color:var(--muted);margin-left:auto;font-size:12px}
+/* search */
+.searchbox input{font-size:16px;padding:12px 14px;border:2px solid var(--accent)}
+.qres{margin-top:6px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
+.qres div{padding:9px 12px;border-bottom:1px solid var(--soft);cursor:pointer;font-size:14px}
+.qres div:last-child{border:0}.qres div:hover{background:var(--soft)}
+.qres small{color:var(--muted);display:block}
+.chain{line-height:2.1;font-size:14px}
+.chip{display:inline-block;background:var(--soft);border:1px solid var(--bd);border-radius:14px;padding:1px 10px;cursor:pointer}
+.chip.me{background:var(--sel);border-color:var(--sel);color:#26251f;font-weight:700;cursor:default}
+.chain b{color:var(--accent2);margin:0 3px}
+.scroll{overflow:auto;padding:16px 6px;background:var(--soft);border-radius:10px;margin-top:10px}
+.relout{margin-top:10px;padding:12px;border-radius:10px;background:var(--soft);line-height:1.8}
+.relout .big{font-size:17px;font-weight:700;color:var(--accent)}
+/* pending */
+.pitem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 6px;border-bottom:1px solid var(--bd)}
+.pitem:last-child{border:0}.pitem .who{flex:1;min-width:160px}.pitem small{display:block;color:var(--muted)}
+.pitem button{border:0;border-radius:8px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer;color:#fff}
+.pitem .ok{background:var(--accent)}.pitem .no{background:var(--danger)}
+/* list */
+.list ul{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--bd)}
+.list>ul{padding-left:0;border:0}
+.list li{margin:3px 0}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px;border-radius:8px}
+.row:hover{background:var(--soft)}.row.sel{background:color-mix(in srgb,var(--sel) 30%,var(--card))}
+.tg{width:18px;text-align:center;color:var(--muted);cursor:pointer;font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.th{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--g,#8a8575)}
+.nm{font-weight:600;cursor:pointer}
+.sp{font-size:12px;color:var(--accent2)}.nt,.yr{font-size:12px;color:var(--muted);background:var(--soft);border-radius:10px;padding:0 8px}
+.ptag{font-size:11px;background:#ffe9a8;color:#7a5b00;border-radius:10px;padding:0 8px}
+.acts{margin-left:auto;display:flex;gap:4px}
+.acts button{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:6px;padding:2px 7px;cursor:pointer;font-size:13px}
+.row,.node{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* tree */
+.tree,.tree ul{margin:0;padding:0;list-style:none;display:flex;justify-content:center}
+.tree ul{padding-top:22px;position:relative}
+.tree li{position:relative;padding:22px 7px 0;display:flex;flex-direction:column;align-items:center}
+.tree>li{padding-top:0}
+.tree ul li::before,.tree ul li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--line)}
+.tree ul li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.tree ul li:only-child::before,.tree ul li:only-child::after{display:none}
+.tree ul li:only-child{padding-top:0}
+.tree ul li:first-child::before,.tree ul li:last-child::after{border:0 none}
+.tree ul li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree ul li:first-child::after{border-radius:8px 0 0 0}
+.tree ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:22px}
+.node{position:relative;display:inline-flex;flex-direction:column;align-items:center;background:var(--card);color:var(--ink);border:2px solid var(--c,#2f6f4f);border-top-width:5px;border-radius:14px;padding:6px 8px 8px;text-align:center;line-height:1.35;cursor:pointer}
+.node .gn{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--c);border-radius:9px;padding:0 9px;margin-bottom:4px;line-height:1.7}
+.pair{display:flex;align-items:stretch;justify-content:center}
+.box{display:flex;flex-direction:column;align-items:center;min-width:92px;max-width:175px;padding:6px 8px 6px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.box.sp{background:color-mix(in srgb,#d6457a 9%,var(--card));border-color:color-mix(in srgb,#d6457a 50%,transparent)}
+.heart{align-self:center;padding:0 4px;font-size:19px;line-height:1}
+.node .ph{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block;margin:1px auto 3px;border:2px solid var(--c,#8a8575);background:#fff;flex:none}
+.box.sp .ph{border-color:#d6457a}
+.node .ph0{display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--soft)}
+.tree ul .node::after{content:none}
+.node .n{font-weight:700;font-size:14px}.node .t{font-size:11px;color:var(--muted)}.node .t.age{color:var(--c);font-weight:600}
+.node.focus{background:color-mix(in srgb,var(--sel) 25%,var(--card));box-shadow:0 0 0 3px var(--sel)}
+.node.pend{border-style:dashed;opacity:.75}.node .pt{font-size:10px;color:#a37b00;margin-top:3px}
+/* interactive tree */
+.tvbox{position:relative;height:68vh;min-height:320px;overflow:hidden;border-radius:14px;background:var(--soft);touch-action:none;cursor:grab;background-image:radial-gradient(var(--bd) 1px,transparent 1px);background-size:22px 22px}
+.tvbox:active{cursor:grabbing}
+.tvinner{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0}
+.tvctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.tvctl button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:18px;cursor:pointer}
+/* person sheet */
+.ctxov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:97;display:flex;align-items:flex-end;justify-content:center}
+.ctx{background:var(--card);color:var(--ink);width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px;display:flex;flex-direction:column;gap:8px}
+@media(min-width:600px){.ctxov{align-items:center}.ctx{border-radius:18px}}
+.ctx .ctxt{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.ctx .ctxt .av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--soft);flex:none;overflow:hidden}.ctx .ctxt .av img{width:100%;height:100%;object-fit:cover}
+.ctx .ctxt .hrt{font-size:22px;flex:none}
+.ctx .ctxt b{font-size:17px;display:block}.ctx .ctxt small{color:var(--muted)}
+.pinfo a{color:var(--blue);font-weight:700}
+.pinfo{font-size:14px;line-height:1.9;background:var(--soft);border-radius:10px;padding:8px 12px}
+.ctx button{border:0;border-radius:10px;padding:12px;font:inherit;font-size:15px;text-align:left;background:var(--soft);color:var(--ink);cursor:pointer}
+.ctx button.lock{color:var(--muted)}.ctx button.dng{color:var(--danger)}
+.ctx button.okb{background:color-mix(in srgb,var(--accent) 20%,var(--card));color:var(--accent)}
+.ctx button.cancel{text-align:center;background:#8a8575;color:#fff}
+/* photo + settings */
+.phrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.phprev{width:64px;height:64px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;border:2px solid var(--bd);flex:none}
+.phprev img{width:100%;height:100%;object-fit:cover}
+.fbtn{display:inline-block;font-size:14px;margin:0;color:#fff;background:var(--accent2);border-radius:9px;padding:10px 14px;cursor:pointer}
+.setrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.setrow .tx{flex:1;min-width:200px;line-height:1.7}
+.sw{width:56px;height:30px;border-radius:15px;border:0;background:#9a9585;position:relative;cursor:pointer;flex:none;transition:.2s;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--accent)}.sw.on i{left:29px}
+/* tools */
+.qrbox{display:flex;justify-content:center;padding:12px;background:#fff;border-radius:12px;width:max-content;margin:10px auto 0}
+.urlbox{display:flex;gap:6px}.urlbox input{flex:1}
+.tip{font-size:13.5px;line-height:1.9}.tip li{margin-bottom:4px}
+/* A4 (সবসময় সাদা পাতা) */
+.stage-wrap{overflow:hidden}
+.stage{position:relative;margin:0 auto}
+.page{--card:#fff;--ink:#26251f;--muted:#77736a;--line:#8a8470;--accent:#2f6f4f;--soft:#f4f1e6;color:var(--ink);background:#fff;position:absolute;top:0;left:0;transform-origin:top left;box-shadow:0 2px 14px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;padding:40px 34px 22px;border:1px solid #eee}
+.page.p{width:794px;height:1123px}.page.l{width:1123px;height:794px}
+.ptitle{text-align:center;font-size:28px;font-weight:700;color:var(--accent)}
+.psub{text-align:center;font-size:13px;color:var(--muted);margin:4px 0 0;min-height:18px}
+.prule{border-bottom:3px double #b9b2a0;margin:10px 0 14px}
+.pbody{flex:1;position:relative;overflow:hidden}
+.treewrap{position:absolute;left:50%;top:0;width:max-content;transform-origin:top center}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid #e5e0d2;min-height:52px}
+.pfoot .ft{flex:1;line-height:1.6;word-break:break-all}
+.pqr{width:64px;height:64px;flex:none}.pqr img,.pqr canvas{width:64px!important;height:64px!important}.pqr canvas{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#26251f;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.55);display:none;align-items:center;justify-content:center;z-index:98;font-weight:700;color:var(--accent)}
+.busy.on{display:flex}
+/* ===== রঙিন থিম ===== */
+:root{--bgi:linear-gradient(180deg,#dff2e8 0,#f3f1ea 340px,#f8e9de 100%)}
+:root[data-theme=dark]{--bgi:linear-gradient(180deg,#0e2b25 0,#12171a 340px,#221a2d 100%)}
+body{background-image:var(--bgi);background-attachment:fixed}
+.tabs button{transition:.15s}.tabs button:hover{background:rgba(255,255,255,.14)}
+.tabs button[data-v=home].on{border-bottom-color:#ffd166}
+.tabs button[data-v=members].on{border-bottom-color:#7ee0a8}
+.tabs button[data-v=tree].on{border-bottom-color:#8fd3ff}
+.tabs button[data-v=view].on{border-bottom-color:#ffadad}
+.tabs button[data-v=tools].on{border-bottom-color:#d7b5ff}
+.panel{border-top:4px solid var(--pc,#16a06a)}
+.panel h2{color:var(--pc,#16a06a)}
+section>.panel:nth-of-type(6n+1){--pc:#16a06a}
+section>.panel:nth-of-type(6n+2){--pc:#d9772b}
+section>.panel:nth-of-type(6n+3){--pc:#2f7fd0}
+section>.panel:nth-of-type(6n+4){--pc:#9a4fc0}
+section>.panel:nth-of-type(6n+5){--pc:#d6457a}
+section>.panel:nth-of-type(6n+6){--pc:#0f9ba0}
+section>.panel.pend{--pc:#d99a00}
+.grid>div:nth-child(6n+1){--fc:#16a06a}
+.grid>div:nth-child(6n+2){--fc:#d9772b}
+.grid>div:nth-child(6n+3){--fc:#2f7fd0}
+.grid>div:nth-child(6n+4){--fc:#9a4fc0}
+.grid>div:nth-child(6n+5){--fc:#d6457a}
+.grid>div:nth-child(6n+6){--fc:#0f9ba0}
+.grid>div>label{color:var(--fc,#16a06a);font-weight:600}
+.grid>div>input,.grid>div>select{border:2px solid color-mix(in srgb,var(--fc,#16a06a) 60%,transparent);background:color-mix(in srgb,var(--fc,#16a06a) 9%,var(--input));border-radius:10px;transition:.15s}
+.grid>div>input:focus,.grid>div>select:focus{outline:0;border-color:var(--fc,#16a06a);box-shadow:0 0 0 4px color-mix(in srgb,var(--fc,#16a06a) 25%,transparent);background:color-mix(in srgb,var(--fc,#16a06a) 4%,var(--input))}
+.searchbox input{border:2px solid transparent;border-radius:12px;background:linear-gradient(var(--input),var(--input)) padding-box,linear-gradient(120deg,#16a06a,#2f7fd0,#9a4fc0,#d6457a) border-box}
+.searchbox input:focus{outline:0;box-shadow:0 0 0 4px rgba(47,127,208,.22)}
+.ctx select{border:2px solid #2f7fd0;background:color-mix(in srgb,#2f7fd0 8%,var(--input));padding:12px;border-radius:10px}
+.stat{border-top:4px solid var(--sc,#16a06a);background:linear-gradient(180deg,color-mix(in srgb,var(--sc,#16a06a) 15%,var(--card)),var(--card))}
+.stat .nu{color:var(--sc,#16a06a)}
+.stat:nth-child(6n+1){--sc:#16a06a}.stat:nth-child(6n+2){--sc:#2f7fd0}.stat:nth-child(6n+3){--sc:#d9772b}
+.stat:nth-child(6n+4){--sc:#d6457a}.stat:nth-child(6n+5){--sc:#9a4fc0}.stat:nth-child(6n+6){--sc:#0f9ba0}
+.list ul{border-left-color:#16a06a}.list ul ul{border-left-color:#d9772b}.list ul ul ul{border-left-color:#2f7fd0}
+.list ul ul ul ul{border-left-color:#9a4fc0}.list ul ul ul ul ul{border-left-color:#d6457a}
+.row:hover{background:color-mix(in srgb,#2f7fd0 11%,var(--card))}
+.chip{background:color-mix(in srgb,#2f7fd0 13%,var(--card));border-color:#2f7fd0}
+.relout{border-left:5px solid #d9772b}
+.qres div:hover{background:color-mix(in srgb,#16a06a 12%,var(--card))}
+button.b,.fbtn{background-image:linear-gradient(135deg,rgba(255,255,255,.24),rgba(0,0,0,.1));box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.15s}
+button.b:hover:not(:disabled),.fbtn:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(0,0,0,.28)}
+.ctx>button{border-left:5px solid var(--bc,#2f7fd0)}
+.ctx>button:nth-of-type(6n+1){--bc:#16a06a}.ctx>button:nth-of-type(6n+2){--bc:#d9772b}.ctx>button:nth-of-type(6n+3){--bc:#2f7fd0}
+.ctx>button:nth-of-type(6n+4){--bc:#9a4fc0}.ctx>button:nth-of-type(6n+5){--bc:#d6457a}.ctx>button:nth-of-type(6n+6){--bc:#0f9ba0}
+.ctx>button.cancel{border-left-color:#8a8575}
+@media print{
+  @page{margin:0}
+  body{background:#fff}
+  header,nav.tabs,.noprint,.panel,.banner,.ctxov,.stats{display:none!important}
+  main{padding:0;max-width:none}
+  .stage-wrap{overflow:visible}
+  .stage{height:auto!important;width:auto!important}
+  .page{position:static;transform:none!important;box-shadow:none;border:0}
+  .page.p{width:210mm;height:297mm}.page.l{width:297mm;height:210mm}
+}
+</style>
+</head>
+<body>
+<header class="noprint">
+  <div class="topbar">
+    <a class="help" id="helpLink" href="tel:+919707521351" title="ফোন কৰিবলৈ টিপক">📞 হেল্পলাইন: 9707521351</a>
+    <span class="spacer"></span>
+    <button class="icon" id="themeBtn" title="ডাৰ্ক / লাইট">🌙</button>
+    <button class="adminbtn" id="adminBtn">🔐 এডমিন</button>
+  </div>
+  <h1>🌳 <span id="siteTitle"></span></h1>
+  <div class="credit" id="credit">মোখলেছুৰ ৰহমান (বাবু) ৰ দ্বাৰা নিৰ্মিত</div>
+</header>
+<nav class="tabs noprint" id="tabs">
+  <button data-v="home" class="on">🏠 ড্যাছবোৰ্ড </button>
+  <button data-v="members">👥 সদস্য যোগ পৃষ্ঠা</button>
+  <button data-v="tree">🌳 বংশবৃক্ষ পৃষ্ঠা</button>
+  <button data-v="view">📄 pdf/Share/PNG/Print/Full Tree </button>
+  <button data-v="tools">🧰 আৰু অধিক  তথ্য</button>
+</nav>
+<main>
+  <div class="banner noprint hidden" id="demoBanner">⚠️ ডেমো মোড: তথ্য কেৱল এই ব্ৰাউজাৰতহে সংৰক্ষিত হৈছে। Google Sheet ত সংৰক্ষণ কৰিবলৈ ফাইলৰ <b>API_URL</b> ত Apps Script URL বহুৱাওক। (ডেমো এডমিন পাছৱৰ্ড: admin)</div>
+  <div class="banner noprint hidden" id="offBanner"></div>
+  <!-- ===== হোম ===== -->
+  <section id="homeView">
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <h2>🔍 সদস্য বিচাৰক</h2>
+      <div class="searchbox">
+        <input id="q" placeholder="নাম / স্বামী-স্ত্ৰী / ঠিকনা লিখক — পূৰ্বপুৰুষ আৰু বংশধৰ চাওক" autocomplete="off">
+        <div class="qres hidden" id="qres"></div>
+      </div>
+      <div id="lineageBox" class="hidden">
+        <h2 style="margin-top:16px">বংশধাৰা</h2>
+        <div class="chain" id="chain"></div>
+        <div class="scroll"><div style="width:max-content;margin:0 auto" id="lineTree"></div></div>
+        <p class="hint">💡 নামত টিপিলে বিৱৰণ আহিব; দীঘলকৈ টিপি (লং প্ৰেছ) ধৰিলে যোগ / সম্পাদনা / মচাৰ মেনু আহিব।</p>
+        <div class="btns">
+          <button class="b alt" id="btnToA4">📄 A4 পৃষ্ঠাত</button>
+          <button class="b blue" id="btnLinkSel">🔗 লিংক কপি</button>
+          <button class="b gray" id="btnClearSel">✖ বন্ধ কৰক</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🧬 সম্পৰ্ক নিৰ্ণয়</h2>
+      <div class="grid">
+        <div><label>প্ৰথম ব্যক্তি (A)</label><input id="relA" list="dl" placeholder="নাম লিখক বা বাছি লওক"></div>
+        <div><label>দ্বিতীয় ব্যক্তি (B)</label><input id="relB" list="dl" placeholder="নাম লিখক বা বাছি লওক"></div>
+      </div>
+      <datalist id="dl"></datalist>
+      <div class="btns"><button class="b" id="btnRel">সম্পৰ্ক চাওক</button></div>
+      <div class="relout hidden" id="relOut"></div>
+    </div>
+    <div class="panel"><h2>🎂 জন্মদিন আৰু স্মৰণ <small style="color:var(--muted);font-weight:400">(আগন্তুক ৩০ দিন)</small></h2><div class="recent" id="bdays"></div></div>
+    <div class="panel"><h2>📊 প্ৰজন্ম অনুযায়ী সদস্য</h2><div class="bars" id="genBars"></div></div>
+    <div class="panel"><h2>🆕 শেহতীয়াকৈ যোগ হোৱা</h2><div class="recent" id="recent"></div></div>
+    <div class="panel"><h2>📈 আয়ু আৰু বয়সৰ পৰিসংখ্যা</h2><div id="moreStats"></div></div>
+  </section>
+  <!-- ===== সদস্য ===== -->
+  <section id="membersView" class="hidden">
+    <div class="panel hidden" id="setPanel">
+      <h2>⚙️ এডমিন ছেটিংছ</h2>
+      <div class="setrow">
+        <div class="tx"><b>নতুন সদস্যৰ অনুমোদন ব্যৱস্থা: <span id="apState"></span></b><br><span class="hint" id="apDesc" style="margin:0"></span></div>
+        <button class="sw" id="apSw" role="switch" aria-checked="true" aria-label="অনুমোদন চালু/বন্ধ"><i></i></button>
+      </div>
+    </div>
+    <div class="panel hidden" id="sitePanel">
+      <h2>✏️ ৱেবছাইটৰ তথ্য সম্পাদনা</h2>
+      <div class="grid">
+        <div><label>ৱেবছাইটৰ নাম</label><input id="sTitle" maxlength="80"></div>
+        <div><label>নিৰ্মাতাৰ লাইন</label><input id="sCredit" maxlength="120"></div>
+        <div><label>হেল্পলাইন নম্বৰ</label><input id="sHelp" type="tel" inputmode="numeric" maxlength="16"></div>
+      </div>
+      <div class="btns"><button class="b" type="button" id="btnSite">💾 সলনি কৰা ফাইল ডাউনল’ড কৰক</button></div>
+      <p class="hint">ডাউনল’ড হোৱা index.html ফাইলটো ৱেবছাইটত পুৰণি ফাইলৰ ঠাইত আপল’ড কৰিলেহে সকলোৱে নতুন তথ্য দেখিব।</p>
+    </div>
+    <div class="panel pend hidden" id="pendPanel">
+      <h2>⏳ অনুমোদনৰ অপেক্ষাত <small id="pendCount" style="color:var(--muted);font-weight:400"></small></h2>
+      <div id="pendList"></div>
+      <div class="btns"><button class="b" id="btnApproveAll">✅ সকলোবোৰ অনুমোদন কৰক</button></div>
+    </div>
+    <div class="panel" id="formPanel">
+      <h2 id="formTitle">➕ নতুন সদস্য যোগ কৰক</h2>
+      <form id="form" autocomplete="off">
+        <div class="grid">
+          <div><label>কাৰ সন্তান / কোন শাখাত *</label><select id="fParent"></select></div>
+          <div><label>নাম *</label><input id="fName" maxlength="120" placeholder="সদস্যৰ নাম" required></div>
+          <div><label>স্বামী / স্ত্ৰীৰ নাম (ঐচ্ছিক)</label><input id="fSpouse" maxlength="120" placeholder="স্বামী বা স্ত্ৰীৰ নাম"></div>
+          <div><label>স্বামী / স্ত্ৰীৰ জন্মৰ তাৰিখ (ঐচ্ছিক)</label><input id="fSpBorn" inputmode="numeric" maxlength="10" placeholder="দিন-মাহ-বছৰ"></div>
+          <div><label>স্বামী / স্ত্ৰীৰ মৃত্যুৰ তাৰিখ (প্ৰয়াত হ’লে)</label><input id="fSpDied" inputmode="numeric" maxlength="10" placeholder="দিন-মাহ-বছৰ"></div>
+          <div><label>জন্মৰ তাৰিখ (ঐচ্ছিক)</label><input id="fBorn" inputmode="numeric" maxlength="10" placeholder="দিন-মাহ-বছৰ, যেনে: ১৫-০৮-১৯৮০"></div>
+          <div><label>মৃত্যুৰ তাৰিখ (প্ৰয়াত হ’লে)</label><input id="fDied" inputmode="numeric" maxlength="10" placeholder="দিন-মাহ-বছৰ"></div>
+          <div><label>মোবাইল নম্বৰ (ঐচ্ছিক)</label><div class="pfx"><span>+91</span><input id="fPhone" type="tel" inputmode="numeric" maxlength="16" placeholder="যেনে: 98765 43210"></div></div>
+          <div><label> কৰ্ম (ঐচ্ছিক)</label><input id="fPlace" maxlength="120" placeholder="যেনে:শিক্ষক/কৃষি/ব্যৱসায়"></div>
+          <div><label> ঠিকনা (ঐচ্ছিক)</label><input id="fNote" maxlength="120" placeholder="আশাৰীকান্দি /গৌৰীপুৰ/ধুবুৰী"></div>
+          <div style="grid-column:1/-1"><label>সদস্যৰ ফটো (ঐচ্ছিক)</label><div class="phrow"><div class="phprev" id="phPrev">👤</div><label class="fbtn">📷 ফটো বাছি লওক<input type="file" id="fPhoto" accept="image/*" hidden></label><button type="button" class="b gray hidden" id="phDel">✖ ফটো আঁতৰাওক</button></div></div>
+          <div style="grid-column:1/-1"><label>স্বামী / স্ত্ৰীৰ ফটো (ঐচ্ছিক — সদস্যৰ ফটোৰ সোঁফালে 💖 চিনৰ লগত দেখা যাব)</label><div class="phrow"><div class="phprev" id="spPrev">👤</div><label class="fbtn">📷 ফটো বাছি লওক<input type="file" id="fSpPhoto" accept="image/*" hidden></label><button type="button" class="b gray hidden" id="spDel">✖ ফটো আঁতৰাওক</button></div></div>
+        </div>
+        <input class="hp" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">
+        <div class="btns">
+          <button class="b" id="fSubmit" type="submit">➕ যোগ কৰক</button>
+          <button class="b gray hidden" id="fCancel" type="button">✖ সম্পাদনা বাতিল</button>
+        </div>
+      </form>
+      <p class="hint" id="formHint"></p>
+    </div>
+    <div class="panel">
+      <h2>📋 সকলো সদস্য <small id="count" style="color:var(--muted);font-weight:400"></small></h2>
+      <div class="btns" style="margin:0 0 8px">
+        <button class="b gray" id="btnExpand">সকলো খোলক</button>
+        <button class="b gray" id="btnCollapse">সকলো বন্ধ কৰক</button>
+        <button class="b gray" id="btnReload">🔄 ৰিফ্ৰেছ</button>
+      </div>
+      <p class="hint" style="margin:0 0 8px">💡 কোনো নামত <b>লং প্ৰেছ</b> (টিপি ধৰি ৰাখক) কৰিলে সদস্য যোগ / সম্পাদনা / মচাৰ মেনু আহিব। ডেস্কটপত ৰাইট-ক্লিকো কাম কৰে।</p>
+      <div class="list" id="listBox"></div>
+    </div>
+  </section>
+  <!-- ===== ইণ্টাৰেক্টিভ গছ ===== -->
+  <section id="treeView" class="hidden">
+    <div class="panel noprint" style="padding:10px 14px"><span class="hint" style="margin:0">☝️ টানি লৈ যাওক • দুটা আঙুলিৰে / স্ক্ৰল কৰি জুম কৰক • নামত টিপিলে বিৱৰণ আহিব</span></div>
+    <div class="tvbox" id="tvbox">
+      <div class="tvinner" id="tvInner"></div>
+      <div class="tvctl"><button id="tvIn" title="জুম ইন">＋</button><button id="tvOut" title="জুম আউট">−</button><button id="tvFit" title="স্ক্ৰীনত ফিট কৰক">⤢</button></div>
+    </div>
+  </section>
+  <!-- ===== A4 ===== -->
+  <section id="pageView" class="hidden">
+    <div class="panel noprint">
+      <div class="btns" style="margin-top:0">
+        <button class="b" id="btnPdf">📥 PDF</button>
+        <button class="b alt" id="btnShare">📤 শ্বেয়াৰ</button>
+        <button class="b blue" id="btnPng">🖼️ ছবি (PNG)</button>
+        <button class="b gray" id="btnPrint">🖨️ প্ৰিণ্ট</button>
+        <button class="b gray" id="btnOrient">🔄 Landscape</button>
+        <button class="b gray" id="btnMode">পুৰা গছ দেখুৱাওক</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </div>
+    <div class="stage-wrap"><div class="stage" id="stage">
+      <div class="page p" id="page">
+        <div class="ptitle" id="pTitle"></div>
+        <div class="psub" id="pSub"></div>
+        <div class="prule"></div>
+        <div class="pbody" id="pBody"><div class="treewrap" id="pTree"></div></div>
+        <div class="pfoot"><div class="ft" id="pFoot"></div><div class="pqr" id="pQr"></div></div>
+      </div>
+    </div></div>
+  </section>
+  <!-- ===== সঁজুলি ===== -->
+  <section id="toolsView" class="hidden">
+    <div class="panel">
+      <h2>🔗 শ্বেয়াৰ কৰক</h2>
+      <div class="urlbox"><input id="shareUrl" readonly><button class="b" id="btnCopyLink">কপি</button></div>
+      <div class="btns">
+        <button class="b" id="btnWa" style="background:#25a35a">💬 WhatsApp</button>
+        <button class="b blue" id="btnNative">📤 অন্য এপত</button>
+      </div>
+      <div class="qrbox" id="qrBox"></div>
+      <p class="hint" id="fileWarn"></p>
+    </div>
+    <div class="panel">
+      <h2>💾 ডাউনল’ড আৰু সংৰক্ষণ</h2>
+      <div class="btns" style="margin-top:0">
+        <button class="b" id="btnSnap">📦 অফলাইন কপি (HTML)</button>
+        <button class="b blue" id="btnCsv">📊 Excel (CSV)</button>
+        <button class="b blue" id="btnGed">🧬 GEDCOM</button>
+        <button class="b gray" id="btnJson">{ } JSON</button>
+        <button class="b alt" id="btnIcs">📅 জন্মদিনৰ ক্যালেণ্ডাৰ (.ics)</button>
+      </div>
+      <p class="hint"><b>অফলাইন কপি</b> এটা স্বয়ংসম্পূৰ্ণ ফাইল — ইণ্টাৰনেট/ছাৰ্ভাৰ নাথাকিলেও যিকোনো ব্ৰাউজাৰত খুলি গোটেই বংশতালিকা চাব পাৰি। <b>ক্যালেণ্ডাৰ (.ics)</b> ফাইল Google Calendar / ফোনৰ ক্যালেণ্ডাৰত যোগ কৰিলে প্ৰতি বছৰ জন্মদিন আৰু স্মৰণ দিৱসৰ সোঁৱৰণী পাব। <b>GEDCOM</b> হৈছে বিশ্বৰ সকলো বংশতালিকা ছফ্টৱেৰৰ (Ancestry, MyHeritage, Gramps) আদান-প্ৰদানৰ মান।</p>
+    </div>
+    <div class="panel">
+      <h2>♾️  গুৰুত্বপূৰ্ণ তথ্য সমূহ—</h2>
+      <ul class="tip">
+        <li><b>প্ৰস্তুত কৰোঁতা:—</b> এই ওৱেবছাইটৰ প্ৰস্তুতকৰ্তাৰ নাম হ’ ল— মোখলেছুৰ ৰহমান (বাবু)।পিতা-আবুল কালাম আজাদ,গাঁও-দলসিংহেৰ আলগা (১মখণ্ড ) ডাক- আশাৰীকান্দি, থানা-গৌৰীপুৰ, জিলা-ধুবুৰী (অসম)সূচ্যাঙ্ক-৭৮৩৩৩১,মোবাইল নং ৯৭০৭৫২১৩৫১ </li>
+        <li><b>আপুনিও সদস্য হওঁক:</b> যদি আপুনি এই বংশৰ কোনো সদস্যক যোগ কৰিব বিচাৰে, তেন্তে নিশ্চয় পাৰিব।</li>
+        <li><b>সীমাবদ্ধতা:</b> “আপুনি ইচ্ছা কৰিলেই কোনো সদস্যৰ নাম যোগ /সংশোধন কৰিব নোৱাৰিব,এডমিনে এপ্ৰুভ কৰাৰ পিছতহে আপুনি দিয়া নাম চাব পাৰি।”</li>
+        <li><b>পাছওৱাৰ্ড:</b> এই ছিষ্টেমটো পাছওৱাৰ্ডেৰে সংৰক্ষিত আছে, মোৰ অনুপস্থিতিত  কেৱল মোৰ ভাইটি অথবা স্ত্ৰীৰ পৰা পাছওৱা্ৰ্ড সংগ্ৰহ কৰিব পাৰিব।</li>
+        <li>বয়ষ্ক-ভিন্ন তথা প্ৰসংতঃ তথ্য প্ৰদানকাৰীৰ ত্ৰুটিযুক্ত বিৱৰণ থাকিলে, বংশবৃক্ষৰ তথ্য ভুল হ’ ব পাৰে।</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<!-- ব্যক্তিৰ তথ্য আৰু মেনু (টিপক / লং প্ৰেছ) -->
+<div class="ctxov hidden" id="ctxov">
+  <div class="ctx" id="ctx">
+    <div class="ctxt" id="ctxt"></div>
+    <div class="pinfo" id="pinfo"></div>
+    <button data-c="lineage">🔍 বংশধাৰা চাওক</button>
+    <button data-c="add">➕ সদস্য যোগ কৰক (এওঁৰ সন্তান)</button>
+    <button data-c="sib" id="cSib">👫 ভাই/ভনী যোগ কৰক (একেজন পিতৃ/মাতৃৰ সন্তান)</button>
+    <button data-c="edit" id="cEdit">✏️ সম্পাদনা কৰক</button>
+    <button data-c="del" id="cDel" class="dng">🗑️ মচি পেলাওক</button>
+    <button data-c="up" id="cUp">⬆️ ওপৰত পাহৰি যোৱা পিতৃ/মাতৃ যোগ কৰক</button>
+    <button data-c="move" id="cMove">🔀 আন পিতৃ/মাতৃৰ অধীনলৈ স্থানান্তৰ কৰক</button>
+    <button data-c="approve" id="cApprove" class="okb hidden">✅ অনুমোদন কৰক</button>
+    <button data-c="rel">🧬 সম্পৰ্ক নিৰ্ণয়ত লওক (A)</button>
+    <button data-c="link">🔗 এওঁৰ লিংক কপি কৰক</button>
+    <button data-c="close" class="cancel">বন্ধ কৰক</button>
+  </div>
+</div>
+<!-- এডমিন লগইন / পাছৱৰ্ড পাহৰিলে -->
+<div class="ctxov hidden" id="loginov">
+  <div class="ctx lg" id="loginBox">
+    <div class="ctxt"><b>🔐 এডমিন লগইন</b></div>
+    <label class="s1" for="lgPw">পাছৱৰ্ড</label>
+    <input class="s1" type="password" id="lgPw" autocomplete="current-password" placeholder="এডমিন পাছৱৰ্ড">
+    <button class="s1 okb" data-l="login">✅ প্ৰৱেশ কৰক</button>
+    <button class="s1" data-l="forgot">🔑 পাছৱৰ্ড পাহৰিলেনে?</button>
+    <div class="pinfo s2" id="lgMsg"></div>
+    <label class="s2" for="lgCode">ইমেইলত অহা ৬ অংকৰ ক’ড</label>
+    <input class="s2" id="lgCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+    <label class="s2" for="lgNew">নতুন পাছৱৰ্ড (কমেও ৬ আখৰ)</label>
+    <input class="s2" type="password" id="lgNew" autocomplete="new-password">
+    <label class="s2" for="lgNew2">নতুন পাছৱৰ্ড আকৌ লিখক</label>
+    <input class="s2" type="password" id="lgNew2" autocomplete="new-password">
+    <button class="s2 okb" data-l="reset">💾 নতুন পাছৱৰ্ড ছেট কৰক</button>
+    <button class="s2" data-l="resend">📧 ক’ড আকৌ পঠাওক</button>
+    <button class="s2" data-l="back">← উভতি যাওক</button>
+    <button class="cancel" data-l="close">বন্ধ কৰক</button>
+  </div>
+</div>
+<!-- স্থানান্তৰৰ ডায়লগ -->
+<div class="ctxov hidden" id="mvov">
+  <div class="ctx">
+    <div class="ctxt" id="mvT"></div>
+    <div class="pinfo">নতুন পিতৃ/মাতৃ বাছি লওক। এই সদস্য আৰু তেওঁৰ সকলো বংশধৰ একেলগে স্থানান্তৰ হ’ব; প্ৰজন্ম নম্বৰ নিজে নিজে শুদ্ধ হৈ যাব।</div>
+    <select id="mvSel"></select>
+    <button data-m="ok" class="okb">✅ স্থানান্তৰ কৰক</button>
+    <button data-m="close" class="cancel">বন্ধ কৰক</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="busy" id="busy">⏳ অপেক্ষা কৰক…</div>
+<script type="application/json" id="snapshot">null</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ================== ছেটিংছ ================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzSNOr3s0CTOA6gDq6YwjN1SiVDfGwTdBrsH7n1xZXN6KtRHp3Dxw0O9TLBzpOSeuUq/exec';   // <-- Apps Script Web app URL (ফাঁকা ৰাখিলে ডেমো মোড)
+const TITLE   = 'আমাৰ বংশ তালিকা';
+const CREDIT  = 'মোখলেছুৰ ৰহমান (বাবু) ৰ দ্বাৰা নিৰ্মিত';
+const HELP_NO = '9707521351';
+/* ============================================ */
+(function(){
+// পৃষ্ঠাত একো সলনি হোৱাৰ আগৰ মূল ৰূপ (ডাউনল’ডৰ বাবে)
+const SRC=document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const lat=s=>String(s==null?'':s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const pad2=n=>(n<10?'0':'')+n;
+const NOW=new Date(),YEAR=NOW.getFullYear();
+let SNAP=null;try{SNAP=JSON.parse($('snapshot').textContent)}catch(e){}
+const STATIC=!API_URL&&!!(SNAP&&SNAP.people), DEMO=!API_URL&&!STATIC;
+const LK='familyTreeDemo_v4', CK='ft_cache_v4', LS='familyTreeDemoSet_v1';
+const COLORS=['#2f6f4f','#c0612b','#3566a8','#8a4f9e','#b3372f','#0f8b8d'];
+let people=[], admin=false, pw='', selected=null, editingId=null, orient='p', pageMode='lineage', hidePending=false, settings={approval:true}, insertId=null, moveId=null;
+let fp={m:undefined,s:undefined};
+let sheetId=null, sheetOpenedAt=0, offline=false, cacheTime=0, curView='home';
+const expanded=new Set();
+/* ---------- সহায়ক ---------- */
+const ERR={
+ 'নাম দিন':'নাম দিয়ক','শুধু অ্যাডমিন এটি করতে পারবেন':'এইটো কেৱল এডমিনেহে কৰিব পাৰিব','পাসওয়ার্ড ভুল':'পাছৱৰ্ড ভুল',
+ 'অভিভাবক পাওয়া যায়নি':'পিতৃ/মাতৃ পোৱা নগ’ল','এই নামটি এই শাখায় আগেই আছে (বা অনুমোদনের অপেক্ষায়)':'এই নামটো এই শাখাত আগৰেপৰাই আছে (বা অনুমোদনৰ অপেক্ষাত)',
+ 'কার সন্তান তা বেছে নিন':'কাৰ সন্তান সেয়া বাছি লওক','এই সদস্য এখনও অনুমোদিত নন':'এই সদস্য এতিয়াও অনুমোদিত হোৱা নাই','সদস্য পাওয়া যায়নি':'সদস্য পোৱা নগ’ল',
+ 'নাম খালি রাখা যাবে না':'নাম খালী ৰাখিব নোৱাৰি','নিজের বা নিজের বংশধরের সন্তান করা যাবে না':'নিজৰ বা নিজৰ বংশধৰৰ সন্তান কৰিব নোৱাৰি',
+ 'নতুন পিতা/মাতা এখনও অনুমোদিত নন — আগে তাঁকে অনুমোদন করুন':'নতুন পিতৃ/মাতৃ এতিয়াও অনুমোদিত হোৱা নাই — আগতে তেওঁক অনুমোদন কৰক',
+ 'অজানা সেটিং':'অজ্ঞাত ছেটিং','অজানা অনুরোধ':'অজ্ঞাত অনুৰোধ'};
+const T=m=>ERR[m]||m;
+const isPend=p=>p&&p.status==='pending';
+const vis=p=>!(hidePending&&isPend(p));
+const byId=id=>people.find(p=>p.id===id);
+const kids=id=>people.map((p,i)=>[p,i]).filter(x=>x[0].parent===id&&vis(x[0])).sort((a,b)=>(a[0].created||'').localeCompare(b[0].created||'')||a[1]-b[1]).map(x=>x[0]);
+function ancestors(id){const out=[];let p=byId(id),n=0;while(p&&p.parent&&n++<500){p=byId(p.parent);if(p)out.unshift(p)}return out}
+function descIds(id,list){const s=new Set([id]);let g=true;while(g){g=false;(list||people).forEach(p=>{if(p.parent&&s.has(p.parent)&&!s.has(p.id)){s.add(p.id);g=true}})}return s}
+function chainIds(id,list){const l=list||people,out=[];let p=l.find(x=>x.id===id),n=0;while(p&&n++<500){out.push(p.id);p=p.parent?l.find(x=>x.id===p.parent):null}return out}
+const genOf=id=>chainIds(id).length;
+const gcol=p=>COLORS[(genOf(p.id)-1+COLORS.length)%COLORS.length];
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3400)}
+const photoOk=s=>typeof s==='string'&&s.length<=45000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s)?s:'';
+function dtParse(s){
+  s=lat(s).trim();if(!s)return{ok:true,v:''};
+  if(/^\d{8}$/.test(s))s=s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4);
+  const m=/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/.exec(s);
+  if(m){const d=+m[1],mo=+m[2],y=+m[3],t=new Date(y,mo-1,d);
+    if(y>=1000&&mo>=1&&mo<=12&&d>=1&&t.getMonth()===mo-1&&t.getDate()===d)return{ok:true,v:pad2(d)+'-'+pad2(mo)+'-'+y};
+    return{ok:false,v:''}}
+  if(/^\d{4}$/.test(s))return{ok:true,v:s};
+  return{ok:false,v:''};
+}
+const dtCl=s=>dtParse(s).v;
+function dparts(s){s=String(s||'');const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(s);if(m)return{d:+m[1],m:+m[2],y:+m[3]};return/^\d{4}$/.test(s)?{y:+s}:null}
+function dtKey(s){const p=dparts(s);return p?p.y*10000+(p.m||0)*100+(p.d||0):0}
+const todayKey=()=>YEAR*10000+(NOW.getMonth()+1)*100+NOW.getDate();
+const dim=(y,m)=>new Date(y,m,0).getDate();
+function span(b,e){
+  if(!b||!e)return null;
+  if(b.m&&b.d&&e.m&&e.d){
+    let y=e.y-b.y,m=e.m-b.m,d=e.d-b.d;
+    if(d<0){m--;d+=dim(e.y,e.m-1||12)}
+    if(m<0){y--;m+=12}
+    return y<0?null:{y,m,d};
+  }
+  const y=e.y-b.y;return y<0?null:{y,approx:true};
+}
+function spanTxt(r){
+  if(!r)return'';
+  if(r.approx)return`প্ৰায় ${bn(r.y)} বছৰ`;
+  const o=[];if(r.y)o.push(`${bn(r.y)} বছৰ`);if(r.m)o.push(`${bn(r.m)} মাহ`);if(r.d)o.push(`${bn(r.d)} দিন`);
+  return o.length?o.join(' '):'০ দিন';
+}
+const nowParts=()=>({d:NOW.getDate(),m:NOW.getMonth()+1,y:YEAR});
+function dlines(born,died){
+  const o=[],b=dparts(born),e=dparts(died);
+  if(born){o.push('জন্ম: '+bn(born));
+    if(!died){const a=spanTxt(span(b,nowParts()));if(a)o.push('(বৰ্তমান বয়স: '+a+')')}}
+  if(died){o.push('মৃত্যু: '+bn(died));
+    const l=born?spanTxt(span(b,e)):'';if(l)o.push('(জীৱিত কাল: '+l+')')}
+  return o;
+}
+const dateLines=p=>dlines(p.born,p.died);
+const fmtDay=d=>bn(pad2(d.getDate())+'-'+pad2(d.getMonth()+1)+'-'+d.getFullYear());
+const fmtDT=d=>fmtDay(d)+' '+bn(pad2(d.getHours())+':'+pad2(d.getMinutes()));
+function phParse(s){
+  let d=lat(s).replace(/\D/g,'');if(!d)return{ok:true,v:''};
+  if(d.length===12&&d.startsWith('91'))d=d.slice(2);else if(d.length===11&&d[0]==='0')d=d.slice(1);
+  return/^[6-9]\d{9}$/.test(d)?{ok:true,v:d}:{ok:false,v:''};
+}
+const phCl=s=>phParse(s).v;
+const phShow=v=>v?`+91 ${v.slice(0,5)} ${v.slice(5)}`:'';
+const phLink=v=>v?`<a href="tel:+91${v}">${phShow(v)}</a>`:'';
+const approved=()=>people.filter(p=>!isPend(p));
+function withHidden(fn){hidePending=true;try{return fn()}finally{hidePending=false}}
+function pageUrl(id){const u=location.href.split('#')[0];return id?u+'#p='+id:u}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('কপি হ’ল ✔')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('কপি হ’ল ✔')}catch(_){prompt('কপি কৰক:',t)}ta.remove()}}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+/* ---------- API / ডেমো ---------- */
+function sample(){const t=n=>new Date(Date.now()-n*864e5).toISOString();return[
+ {id:'p1',name:'আব্দুল কৰিম',spouse:'ৰহিমা বেগম',note:'মূল পূৰ্বপুৰুষ',born:'12-03-1920',died:'05-09-1995',place:'গাঁও: দক্ষিণপাৰা',mobile:'',spouseBorn:'',spouseDied:'',photo:'',spousePhoto:'',parent:null,status:'approved',created:t(90)},
+ {id:'p2',name:'আব্দুৰ ৰহমান',spouse:'ছালমা খাতুন',note:'ল’ৰা',born:'21-07-1948',died:'',place:'শিক্ষক',mobile:'9707521351',spouseBorn:'',spouseDied:'',photo:'',spousePhoto:'',parent:'p1',status:'approved',created:t(80)},
+ {id:'p3',name:'আব্দুল হালিম',spouse:'নাছিমা',note:'ল’ৰা',born:'02-11-1952',died:'14-04-2019',place:'কৃষক',mobile:'',spouseBorn:'',spouseDied:'',photo:'',spousePhoto:'',parent:'p1',status:'approved',created:t(70)},
+ {id:'p4',name:'ৰাশেদ ৰহমান',spouse:'',note:'ল’ৰা',born:'30-01-1978',died:'',place:'গৌৰীপুৰ / ইঞ্জিনিয়াৰ',mobile:'',spouseBorn:'',spouseDied:'',photo:'',spousePhoto:'',parent:'p2',status:'approved',created:t(30)},
+ {id:'p5',name:'ৰুমানা ৰহমান',spouse:'',note:'ছোৱালী',born:'18-06-1982',died:'',place:'গুৱাহাটী / চিকিৎসক',mobile:'',spouseBorn:'',spouseDied:'',photo:'',spousePhoto:'',parent:'p2',status:'approved',created:t(20)},
+ {id:'p6',name:'ছাব্বিৰ হালিম',spouse:'',note:'ল’ৰা',born:'09-12-1980',died:'',place:'শিলচৰ',mobile:'',spouseBorn:'',spouseDied:'',photo:'',spousePhoto:'',parent:'p3',status:'approved',created:t(10)}]}
+function localSend(d){
+  let l=JSON.parse(localStorage.getItem(LK)||'null')||sample();
+  const isA=d.password==='admin', cl=s=>String(s||'').trim().replace(/[\r\n]+/g,' ').slice(0,120);
+  const out=()=>isA?l:l.filter(p=>p.status!=='pending');
+  let st={approval:true};try{st=Object.assign(st,JSON.parse(localStorage.getItem(LS)||'null')||{})}catch(e){}
+  const done=()=>{localStorage.setItem(LK,JSON.stringify(l));return{ok:true,people:out(),settings:st}};
+  const approve=ids=>l.forEach(p=>{if(ids.has(p.id))p.status='approved'});
+  const fl=()=>({name:cl(d.name),spouse:cl(d.spouse),note:cl(d.note),place:cl(d.place),born:dtCl(d.born),died:dtCl(d.died),mobile:phCl(d.mobile),spouseBorn:cl(d.spouse)?dtCl(d.spouseBorn):'',spouseDied:cl(d.spouse)?dtCl(d.spouseDied):''});
+  if(d.action==='login')return isA?{ok:true}:{ok:false,error:'পাছৱৰ্ড ভুল (ডেমো: admin)'};
+  if(d.action==='forgot'||d.action==='reset')return{ok:false,error:'ডেমো মোডত এই সুবিধা নাই'};
+  if(d.action==='add'){
+    if(d.hp)return{ok:true,people:out()};
+    const f=fl();if(!f.name)return{ok:false,error:'নাম দিয়ক'};
+    const par=d.parent?l.find(p=>p.id===d.parent):null;
+    if(d.parent&&!par)return{ok:false,error:'পিতৃ/মাতৃ পোৱা নগ’ল'};
+    if(par&&!isA&&par.status==='pending')return{ok:false,error:'এই সদস্য এতিয়াও অনুমোদিত হোৱা নাই'};
+    if(!d.parent&&!isA&&l.length)return{ok:false,error:'কাৰ সন্তান সেয়া বাছি লওক'};
+    if(!isA&&l.some(p=>(p.parent||null)===(d.parent||null)&&p.name.toLowerCase()===f.name.toLowerCase()))return{ok:false,error:'এই নামটো এই শাখাত আগৰেপৰাই আছে (বা অনুমোদনৰ অপেক্ষাত)'};
+    l.push({id:'p'+Date.now().toString(36),...f,photo:photoOk(d.photo),spousePhoto:f.spouse?photoOk(d.spousePhoto):'',parent:d.parent||null,status:(isA||!st.approval)?'approved':'pending',created:new Date().toISOString()});
+    if(isA&&par&&par.status==='pending')approve(new Set(chainIds(par.id,l)));
+    return done();
+  }
+  if(!isA)return{ok:false,error:'এইটো কেৱল এডমিনেহে কৰিব পাৰিব'};
+  if(d.action==='list')return{ok:true,people:l,settings:st};
+  if(d.action==='approve'){if(!l.find(p=>p.id===d.id))return{ok:false,error:'সদস্য পোৱা নগ’ল'};approve(new Set(chainIds(d.id,l)));return done()}
+  if(d.action==='approveAll'){approve(new Set(l.filter(p=>p.status==='pending').map(p=>p.id)));return done()}
+  if(d.action==='setSetting'){if(d.key!=='approval')return{ok:false,error:'অজ্ঞাত ছেটিং'};st.approval=!!d.value;localStorage.setItem(LS,JSON.stringify(st));return{ok:true,settings:st}}
+  if(d.action==='update'){
+    const p=l.find(x=>x.id===d.id),f=fl();if(!p||!f.name)return{ok:false,error:'তথ্য শুদ্ধ নহয়'};
+    if(d.parent&&descIds(d.id,l).has(d.parent))return{ok:false,error:'নিজৰ বংশধৰৰ সন্তান কৰিব নোৱাৰি'};
+    Object.assign(p,f,{parent:d.parent||null});
+    if(d.photo!==undefined)p.photo=photoOk(d.photo);
+    if(d.spousePhoto!==undefined)p.spousePhoto=photoOk(d.spousePhoto);
+    if(!p.spouse)p.spousePhoto='';
+    return done();
+  }
+  if(d.action==='move'){
+    const p=l.find(x=>x.id===d.id),np=d.parent?l.find(x=>x.id===d.parent):null;
+    if(!p)return{ok:false,error:'সদস্য পোৱা নগ’ল'};
+    if(d.parent&&!np)return{ok:false,error:'পিতৃ/মাতৃ পোৱা নগ’ল'};
+    if(np&&descIds(p.id,l).has(np.id))return{ok:false,error:'নিজৰ বা নিজৰ বংশধৰৰ সন্তান কৰিব নোৱাৰি'};
+    if(np&&np.status==='pending'&&p.status!=='pending')return{ok:false,error:'নতুন পিতৃ/মাতৃ এতিয়াও অনুমোদিত হোৱা নাই — আগতে তেওঁক অনুমোদন কৰক'};
+    p.parent=np?np.id:null;return done();
+  }
+  if(d.action==='insertAbove'){
+    const t=l.find(x=>x.id===d.id),f=fl();
+    if(!t)return{ok:false,error:'সদস্য পোৱা নগ’ল'};if(!f.name)return{ok:false,error:'নাম দিয়ক'};
+    const nid='p'+Date.now().toString(36)+'i';
+    l.push({id:nid,...f,photo:photoOk(
